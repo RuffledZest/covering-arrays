@@ -1,0 +1,48 @@
+{
+  "name": "cyclotomy_t3_v4_q37_4a",
+  "t": 3,
+  "k": 38,
+  "v": 4,
+  "N": 152,
+  "construction": "Cyclotomy (Colbourn 2010)",
+  "params": {
+    "q": 37,
+    "type": "4a",
+    "primitive_root": "smallest"
+  },
+  "references": [
+    "Colbourn (2010), Covering arrays from cyclotomy, Des. Codes Cryptogr. 55, 201-219; Groemping (2026) Sec. 6.1"
+  ],
+  "seed": null,
+  "git": {
+    "commit": "c94c300e41799de7d35fa331a89e0bb295c19a21",
+    "dirty": false
+  },
+  "generated": "2026-10-25",
+  "file": "arrays/cyclotomy_t3_v4_q37_4a.txt",
+  "sha256": "5cf54d78092f19bbe1e55df8f5a4f0107a683042d2b6fedd1b98515430077d1e",
+  "dont_cares": 0,
+  "verifiers": {
+    "ours (ca.verify numpy)": {
+      "exit": 0,
+      "summary": "VERIFIED: CA(N=152; t=3, k=38, v=4) - all 8436 column sets cover all 64 tuples"
+    },
+    "ca-tools": {
+      "tool": "ca-tools ca_verify.c (WSL)",
+      "exit": 0,
+      "output": [
+        "VERIFIED: CA(N=152; t=3, k=38, v=4) - all 8436 column sets fully cover all 64 tuples"
+      ]
+    },
+    "ours (ca_check.c)": {
+      "exit": 0
+    }
+  },
+  "snapshot": {
+    "table_N": 152,
+    "table_row_k": 38,
+    "table_source": "Cyclotomy (Colbourn)",
+    "status": "reproduced (N and k match a table row)"
+  },
+  "verified": true
+}

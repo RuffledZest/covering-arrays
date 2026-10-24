@@ -38,6 +38,12 @@ bush_t4_q8_fuse2,4,9,6,4092,fuse to v=6,True,2768,9,Density (Bryce-Colbourn) pos
 ckdouble_t3_q7_fuse1,3,16,6,635,fuse to v=6,True,510,16,Chateauneuf-Kreher doubling postop NCK,above table by 125,178
 rms_q7_fuse1,3,57,6,683,fuse to v=6,True,624,104,Cyclotomy (Colbourn),above table by 59,767
 rms_q8_fuse2,3,73,6,1019,fuse to v=6,True,624,104,Cyclotomy (Colbourn),above table by 395,1887
+cyclotomy_t3_v4_q37_4a,3,38,4,152,Cyclotomy (Colbourn 2010),True,152,38,Cyclotomy (Colbourn),reproduced (N and k match a table row),0
+cyclotomy_t3_v4_q53_3a,3,54,4,212,Cyclotomy (Colbourn 2010),True,212,54,Cyclotomy (Colbourn),reproduced (N and k match a table row),0
+cyclotomy_t3_v6_q103_4a,3,104,6,624,Cyclotomy (Colbourn 2010),True,624,104,Cyclotomy (Colbourn),reproduced (N and k match a table row),0
+cyclotomy_t3_v6_q151_3a,3,152,6,906,Cyclotomy (Colbourn 2010),True,906,152,Cyclotomy (Colbourn),reproduced (N and k match a table row),0
+cyclotomy_t3_v6_q163_3a,3,164,6,978,Cyclotomy (Colbourn 2010),True,978,164,Cyclotomy (Colbourn),reproduced (N and k match a table row),0
+cyclotomy_t3_v6_q127_4a,3,128,6,768,Cyclotomy (Colbourn 2010),True,762,128,Cyclotomy (Colbourn),above table by 6,0
 cphf_rms_q4,3,21,4,127,CPHF expansion (RMS as a 2-row CPHF),True,127,21,Raaphorst-Moura-Stevens,reproduced (N and k match a table row),0
 cphf_rms_q5,3,31,5,249,CPHF expansion (RMS as a 2-row CPHF),True,249,31,Raaphorst-Moura-Stevens,reproduced (N and k match a table row),0
 cphf_rms_q7,3,57,7,685,CPHF expansion (RMS as a 2-row CPHF),True,685,57,Raaphorst-Moura-Stevens,reproduced (N and k match a table row),0
