@@ -13,7 +13,7 @@
   "semantics": "A row (t, v, k, N) means: with N runs, up to k columns are achievable at strength t with v levels. Best-known N for a given k is the smallest N whose row has k' >= k.",
   "notes": [
     "N is stored as a float string (e.g. '4.0'); every value is integral.",
-    "k ranges up to 20000 in this file (CLAUDE.md says 10000 for the original tables).",
+    "k reaches 20000 for t = 2 and stops at 10000 for t = 3..6 (matches Groemping 2026 report, Sec. 2).",
     "The commit above is the last one touching this file as of the fetch date; ca-tools HEAD was 563a2b42f6038349b3cf350d7e81dd08e5ab33d0."
   ],
   "license": "MIT (Copyright (c) 2026 Christopher Smolen); see LICENSE-ca-tools.txt",

@@ -1,0 +1,119 @@
+name,t,v,expected,kind
+ca5_2_4_2,2,2,pass,known
+oa_q2_t2,2,2,pass,orthogonal array
+oa_q2_t2_overclaim,3,2,fail,over-claimed t
+oa_q2_t2_droprow,2,2,fail,row removed
+oa_q2_t2_cell,2,2,fail,cell changed
+oa_q2_t2_wildrow,2,2,pass,extra don't-care row
+oa_q2_t2_wildcell,2,2,fail,needed cell made don't-care
+oa_q3_t2,2,3,pass,orthogonal array
+oa_q3_t2_overclaim,3,3,fail,over-claimed t
+oa_q3_t2_droprow,2,3,fail,row removed
+oa_q3_t2_cell,2,3,fail,cell changed
+oa_q3_t2_wildrow,2,3,pass,extra don't-care row
+oa_q3_t2_wildcell,2,3,fail,needed cell made don't-care
+oa_q3_t3,3,3,pass,orthogonal array
+oa_q3_t3_overclaim,4,3,fail,over-claimed t
+oa_q3_t3_droprow,3,3,fail,row removed
+oa_q3_t3_cell,3,3,fail,cell changed
+oa_q3_t3_wildrow,3,3,pass,extra don't-care row
+oa_q3_t3_wildcell,3,3,fail,needed cell made don't-care
+oa_q5_t2,2,5,pass,orthogonal array
+oa_q5_t2_overclaim,3,5,fail,over-claimed t
+oa_q5_t2_droprow,2,5,fail,row removed
+oa_q5_t2_cell,2,5,fail,cell changed
+oa_q5_t2_wildrow,2,5,pass,extra don't-care row
+oa_q5_t2_wildcell,2,5,fail,needed cell made don't-care
+oa_q5_t3,3,5,pass,orthogonal array
+oa_q5_t3_overclaim,4,5,fail,over-claimed t
+oa_q5_t3_droprow,3,5,fail,row removed
+oa_q5_t3_cell,3,5,fail,cell changed
+oa_q5_t3_wildrow,3,5,pass,extra don't-care row
+oa_q5_t3_wildcell,3,5,fail,needed cell made don't-care
+oa_q5_t4,4,5,pass,orthogonal array
+oa_q5_t4_overclaim,5,5,fail,over-claimed t
+oa_q5_t4_droprow,4,5,fail,row removed
+oa_q5_t4_cell,4,5,fail,cell changed
+oa_q5_t4_wildrow,4,5,pass,extra don't-care row
+oa_q5_t4_wildcell,4,5,fail,needed cell made don't-care
+oa_q7_t2,2,7,pass,orthogonal array
+oa_q7_t2_overclaim,3,7,fail,over-claimed t
+oa_q7_t2_droprow,2,7,fail,row removed
+oa_q7_t2_cell,2,7,fail,cell changed
+oa_q7_t2_wildrow,2,7,pass,extra don't-care row
+oa_q7_t2_wildcell,2,7,fail,needed cell made don't-care
+oa_q7_t3,3,7,pass,orthogonal array
+oa_q7_t3_overclaim,4,7,fail,over-claimed t
+oa_q7_t3_droprow,3,7,fail,row removed
+oa_q7_t3_cell,3,7,fail,cell changed
+oa_q7_t3_wildrow,3,7,pass,extra don't-care row
+oa_q7_t3_wildcell,3,7,fail,needed cell made don't-care
+oa_q11_t3,3,11,pass,orthogonal array
+oa_q11_t3_overclaim,4,11,fail,over-claimed t
+oa_q11_t3_droprow,3,11,fail,row removed
+oa_q11_t3_cell,3,11,fail,cell changed
+fuse_q3_t2,2,2,?,fused OA
+fuse_q5_t2,2,4,?,fused OA
+fuse_q7_t2,2,6,?,fused OA
+fuse_q11_t2,2,10,?,fused OA
+rand00_t3_v4_k8_n78,3,4,?,random
+rand01_t3_v2_k5_n55,3,2,?,random
+rand02_t2_v4_k7_n24,2,4,?,random
+rand03_t3_v2_k9_n63,3,2,?,random
+rand04_t4_v3_k8_n177,4,3,?,random
+rand05_t3_v4_k4_n513,3,4,?,random
+rand06_t2_v3_k3_n22,2,3,?,random
+rand07_t4_v2_k6_n137,4,2,?,random
+rand08_t3_v3_k6_n41,3,3,?,random
+rand09_t3_v3_k8_n178,3,3,?,random
+rand10_t2_v4_k3_n42,2,4,?,random
+rand11_t3_v4_k6_n452,3,4,?,random
+rand12_t2_v3_k5_n22,2,3,?,random
+rand13_t2_v3_k8_n61,2,3,?,random
+rand14_t2_v3_k4_n12,2,3,?,random
+rand15_t2_v4_k7_n85,2,4,?,random
+rand16_t2_v4_k5_n22,2,4,?,random
+rand17_t4_v3_k8_n672,4,3,?,random
+rand18_t2_v4_k9_n29,2,4,?,random
+rand19_t2_v4_k8_n153,2,4,?,random
+rand20_t3_v3_k4_n54,3,3,?,random
+rand21_t2_v3_k5_n54,2,3,?,random
+rand22_t3_v2_k6_n21,3,2,?,random
+rand23_t3_v2_k6_n66,3,2,?,random
+rand24_t3_v3_k7_n29,3,3,?,random
+rand25_t3_v4_k8_n518,3,4,?,random
+rand26_t2_v2_k3_n5,2,2,?,random
+rand27_t3_v4_k7_n425,3,4,?,random
+rand28_t2_v4_k7_n17,2,4,?,random
+rand29_t3_v2_k7_n46,3,2,?,random
+rand30_t2_v3_k8_n21,2,3,?,random
+rand31_t4_v3_k6_n473,4,3,?,random
+rand32_t3_v4_k9_n83,3,4,?,random
+rand33_t3_v4_k4_n558,3,4,?,random
+rand34_t2_v4_k8_n28,2,4,?,random
+rand35_t3_v2_k4_n56,3,2,?,random
+rand36_t2_v2_k3_n7,2,2,?,random
+rand37_t2_v2_k7_n33,2,2,?,random
+rand38_t4_v2_k8_n33,4,2,?,random
+rand39_t2_v2_k8_n20,2,2,?,random
+rand40_t3_v3_k4_n28,3,3,?,random
+rand41_t2_v2_k7_n32,2,2,?,random
+rand42_t3_v2_k4_n22,3,2,?,random
+rand43_t2_v4_k4_n132,2,4,?,random
+rand44_t2_v4_k6_n33,2,4,?,random
+rand45_t4_v3_k5_n691,4,3,?,random
+rand46_t3_v2_k7_n12,3,2,?,random
+rand47_t2_v4_k3_n84,2,4,?,random
+rand48_t4_v2_k7_n34,4,2,?,random
+rand49_t3_v2_k4_n61,3,2,?,random
+rand50_t3_v4_k7_n71,3,4,?,random
+rand51_t4_v2_k8_n111,4,2,?,random
+rand52_t2_v2_k5_n7,2,2,?,random
+rand53_t2_v4_k9_n103,2,4,?,random
+rand54_t3_v4_k6_n82,3,4,?,random
+rand55_t2_v3_k6_n70,2,3,?,random
+rand56_t4_v3_k7_n108,4,3,?,random
+rand57_t3_v3_k6_n218,3,3,?,random
+rand58_t2_v3_k4_n14,2,3,?,random
+rand59_t4_v3_k5_n690,4,3,?,random
+big_rand_t3_v3_k40,3,3,?,random (timing)

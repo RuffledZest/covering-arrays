@@ -17,3 +17,6 @@ venv/
 
 # Large regenerated arrays (> 5 MB) live outside git; commit the script + seed instead.
 arrays/large/
+
+# C build outputs
+build/
