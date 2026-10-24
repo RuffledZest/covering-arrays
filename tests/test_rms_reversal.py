@@ -11,7 +11,7 @@ from ca.constructions.cphf import det_batch
 from ca.gf import GF, extension
 
 
-def coords(E, x: int, q: int) -> list[int]:
+def coords(x: int, q: int) -> list[int]:
     return [(x // q**i) % q for i in range(3)]
 
 
@@ -28,7 +28,7 @@ def test_inversion_breaks_every_collinear_triple(q):
                 for b in range(1, q):
                     z = int(E.add[E.mul[a, x], E.mul[b, y]])
                     assert z != 0
-                    mats.append([coords(E, int(E.inv[u]), q) for u in (x, y, z)])
+                    mats.append([coords(int(E.inv[u]), q) for u in (x, y, z)])
     dets = det_batch(F, np.array(mats, dtype=np.int64))
     assert (dets != 0).all()
 

@@ -82,7 +82,10 @@ def compare_with_table(t: int, k: int, v: int, n: int) -> dict:
 
 
 def save(a: np.ndarray, t: int, v: int, *, name: str, construction: str, params: dict,
-         references: list[str], seed: int | None = None) -> dict:
+         references: list[str], seed: int | None = None, claim_status: str | None = None) -> dict:
+    """``claim_status`` records the CLAUDE.md §5 category when it is already known (e.g. "matched: ...
+    after a novelty check"). It sits next to the automatic snapshot comparison, which only looks at
+    the Nov 2024 snapshot."""
     a = np.asarray(a, dtype=np.int64)
     n, k = a.shape
     text = array_text(a)
@@ -111,6 +114,8 @@ def save(a: np.ndarray, t: int, v: int, *, name: str, construction: str, params:
         },
         "snapshot": compare_with_table(t, k, v, n),
     }
+    if claim_status:
+        record["claim_status"] = claim_status
     if cbackend.available():
         code, out = cbackend.check_file(path, t, v)
         record["verifiers"]["ours (ca_check.c)"] = {"exit": code}

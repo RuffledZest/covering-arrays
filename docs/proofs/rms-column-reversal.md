@@ -73,7 +73,7 @@ irreducible quadratic over F.
 *Proof.* Take any three distinct columns. If the α^j are independent, M covers them (Lemma A).
 Otherwise M′ does (Lemma B). M and M′ each have q³ − 1 rows and share the one zero row. ∎
 
-**Remark 2 (squaring also works when q is odd).** Replace inversion by x ↦ x². Rescale as in step 2.
+**Remark 2 (squaring also works when q is odd; sketch).** Replace inversion by x ↦ x². Rescale as in step 2.
 If (x′ + y′)² = c x′² + d y′², then with u = x′/y′ we get (1 − c) u² + 2u + (1 − d) = 0. When q is odd,
 the coefficient 2 ≠ 0, so this polynomial is nonzero, and the degree argument of step 5 again forces
 u ∈ F. Non-proportionality of x², y² follows the same way, since x²/y² ∈ F gives [F(x/y) : F] ≤ 2.
