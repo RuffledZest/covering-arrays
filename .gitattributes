@@ -1,0 +1,4 @@
+* text=auto eol=lf
+# Keep snapshot bytes identical on every platform so the sha256 check holds.
+data/snapshot/** -text
+arrays/** -text
