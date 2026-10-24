@@ -1,27 +1,31 @@
 name: tests
 
+# Manual only: the owner's Actions minutes are nearly used up. Run pytest locally on Windows
+# before pushing; trigger this from the Actions tab (or `gh workflow run tests`) when a remote
+# check is worth the minutes. Windows runners bill at 2x, so the default is a single Linux job.
 on:
-  push:
-  pull_request:
+  workflow_dispatch:
+    inputs:
+      windows:
+        description: "Also run on windows-latest (bills 2x)"
+        type: boolean
+        default: false
 
 jobs:
   pytest:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - os: windows-latest
-            python: "3.11"
-          - os: windows-latest
-            python: "3.13"
-          - os: ubuntu-latest
-            python: "3.11"
+        os: [ubuntu-latest, windows-latest]
+        exclude:
+          - os: ${{ !inputs.windows && 'windows-latest' || 'none' }}
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: ${{ matrix.python }}
+          python-version: "3.11"
       - name: Install
         run: python -m pip install -e ".[dev]"
       - name: Check snapshot hash
