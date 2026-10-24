@@ -24,6 +24,7 @@ REF = ("Phase 4 exhaustive one-starter cyclic search (ca/search/cyclic_starter.c
 ARRAYS = [
     ("cyclic_starter_A_n14", "01120200221010", "A", None),
     ("cyclic_starter_A_n16", "0121101110200100", "A", None),
+    ("cyclic_starter_C_n22", "0112010211012210100000", "C", None),  # reproduces "Cyclic (Colbourn)" 66
     ("cyclic_starter_B_n20", "01210221211222201110", "B",
      "candidate improvement, novelty check incomplete (snapshot and Smolen 55fd905: 66). Not submitted; "
      "nothing outbound. See docs/results/CA63_3_21_3.md"),

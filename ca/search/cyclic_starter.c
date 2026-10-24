@@ -3,6 +3,8 @@
  * Variant A (columns Z_n, k = n):          rows x shifted by i, plus s, i in Z_n, s in Z_3; + 3 constant rows.
  *                                          N = 3n + 3.
  * Variant B (columns Z_n + {inf}, k = n+1): as A, with x_inf = 0 (WLOG), so N = 3n + 3 = 3k.
+ * Variant C (columns Z_n, k = n):          as A but WITHOUT the constant rows, N = 3n = 3k; the pairs must
+ *                                          then cover all of Z_3^2, including (0,0).
  *
  * Strength 3 holds iff (docs/phase-4/plan.md, proof in the Phase 4 report):
  *   for all 0 < a < b < n: { (x[j+a]-x[j], x[j+b]-x[j]) : j in Z_n } contains Z_3^2 \ {(0,0)};
@@ -16,7 +18,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#define FULL 0x1FEu /* codes 1..8 (code = 3*d1 + d2, (0,0) = 0 excluded) */
+static unsigned FULL = 0x1FEu; /* codes 1..8 (code = 3*d1 + d2, (0,0) = 0 excluded); 0x1FF for variant C */
 
 static int n;
 static int x[64];
@@ -46,6 +48,7 @@ static int inf_ok(int a) {
 int main(int argc, char **argv) {
     if (argc < 3) { fprintf(stderr, "usage: %s A|B n [max_print]\n", argv[0]); return 2; }
     int variant_b = argv[1][0] == 'B';
+    if (argv[1][0] == 'C') FULL = 0x1FFu;
     n = atoi(argv[2]);
     long max_print = argc > 3 ? atol(argv[3]) : 20;
     if (n < 3 || n > 40) { fprintf(stderr, "bad n\n"); return 2; }
