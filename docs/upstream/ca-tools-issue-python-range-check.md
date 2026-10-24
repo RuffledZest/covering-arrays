@@ -1,6 +1,9 @@
 <!--
 DRAFT, NOT POSTED. Target: https://github.com/chrispbsmolen/ca-tools/issues
 Checked against ca-tools commit 563a2b4 (owner confirmed independently that the bug is still present there).
+Re-checked 2026-10-25: ca-tools HEAD is now 55fd905, but ca_verify.py is unchanged since 50b439f
+(2026-10-20), so the bug is still present. There are no existing issues about it (the repo's only issue
+is a closed submission).
 Posting is the owner's decision.
 -->
 

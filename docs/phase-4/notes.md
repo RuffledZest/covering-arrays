@@ -40,6 +40,7 @@ before any claim.
 
 - CPHF search: generic annealing got within 2 uncovered triples of the SMC CA(245; 3, 24, 5). An
   exact or SAT formulation of 2-row SCPHFs (determinant constraints, symmetry-broken) may close it.
-- Cyclotomy: CAN(3, 128, 6) ≤ 762 is not supported by the cyclotomy construction as described (we get
-  768, see `docs/reading-notes/cyclotomy.md`). If confirmed, the k = 105–128 range at v = 6 is softer
-  than the table says.
+- Cyclotomy: CAN(3, 128, 6) ≤ 762 is not supported by the cyclotomy construction (we get 768, see
+  `docs/reading-notes/cyclotomy.md`). Smolen's table already marks it DISPUTED with a verified 768, so
+  this is not an open lead. When picking targets, use Smolen's current values rather than the Nov 2024
+  snapshot.

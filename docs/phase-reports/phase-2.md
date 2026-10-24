@@ -11,7 +11,8 @@ Date: 2026-10-24 · Status: **done, awaiting owner review**
   expansions.
 - **Cyclotomy: the table's CAN(3, 128, 6) ≤ 762 is not supported.** The only matching (q, type) is
   q = 127, type 3a, and it fails verification (5334 column sets with gaps). Type 4a with q = 127 gives a
-  verified CA(768; 3, 128, 6). This agrees with an independent note in the ca-tools README.
+  verified CA(768; 3, 128, 6). **Smolen found this first:** ca-tools commit 563a2b4 (2026-10-24) already
+  marks the entry DISPUTED and holds a verified 768-row array. Ours is an independent confirmation.
 - **Fusion v = 7 → 6 (owner's request): a clean negative result.** All 8 fused arrays verify, but each
   is 5–1324 rows worse than the current v = 6 record. Table-wide, fusing any v = 7, 8 or 9 record never
   beats a t = 3–4, v = 6 record. The only ties are v = 6 records that are themselves fused v = 7 records.
@@ -91,8 +92,9 @@ Prime-q types 1–4a, following Grömping Sec. 6.1 (`ca/constructions/cyclotomy.
 `docs/reading-notes/cyclotomy.md`). For each small "Cyclotomy (Colbourn)" row in t = 3–4, v = 3–6, a script
 found the unique (type, q) fitting (N, k). All five t = 3 rows we built verify. The q = 127, v = 6 row does
 not: type 3a (the table's 762) has 5334 column sets with gaps, while type 4a (768) verifies. Caveats:
-another construction might reach 762, and we have not read Colbourn (2010) itself. But the ca-tools living
-table independently lists CAN(3, 128, 6) as failing a later check. The t = 4 cyclotomy rows (k ≥ 224) were
+another construction might reach 762, and we have not read Colbourn (2010) itself. Smolen's ca-tools
+commit 563a2b4 had already disputed this entry, plus q = 2161 and 2311, and entered a verified 768. We
+noticed this only later, after writing the paragraph above. The t = 4 cyclotomy rows (k ≥ 224) were
 not built: verifying C(224, 4) ≈ 10⁸ column sets is too slow for a quick check.
 Full list: `docs/phase-2/reproductions.csv`.
 

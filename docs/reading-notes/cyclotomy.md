@@ -37,11 +37,13 @@ The only type that fits (N, k) = (762, 128) is q = 127, type 3a. Built as descri
 developed cyclotomic matrix for q = 127, v = 6 is not strength 3. Type 4a with q = 127 **does** verify,
 giving CA(768; 3, 128, 6). That is 6 rows more than the table.
 
-This agrees with an independent result: the ca-tools README (living-table notes) lists CAN(3, 128, 6)
-among three cyclotomy entries that "failed a later check". Possible caveats before calling the table
-entry wrong:
+**This was already found and published by Smolen**, so our result is an independent confirmation, not
+a discovery. ca-tools commit 563a2b4 (2026-10-24) marks the entry DISPUTED: "Colbourn (2010) type 3a
+fails at q = 127, 2161, 2311 (property 4a holds)". It also enters a verified type-4a CA(768; 3, 128, 6),
+the same size as ours. The README's living-table notes say the same. Possible caveats about the original
+table entry:
 - another construction might reach 762, although the label says cyclotomy;
 - the paper might use a variant that differs from Grömping's description (we have not read it).
 
-Consequence for us: for 105 ≤ k ≤ 128, treat the certified bound as 768 (from our array), not 762,
-until a 762-row array is seen. Recorded in the Phase 2 report.
+Consequence for us: for 105 ≤ k ≤ 128, treat the certified bound as 768, not 762, until a 762-row
+array is seen. Smolen's current table already does this. Recorded in the Phase 2 report.
