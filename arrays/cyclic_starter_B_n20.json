@@ -1,0 +1,52 @@
+{
+  "name": "cyclic_starter_B_n20",
+  "t": 3,
+  "k": 21,
+  "v": 3,
+  "N": 63,
+  "construction": "one-starter cyclic array, variant B",
+  "params": {
+    "starter": "01210221211222201110",
+    "variant": "B",
+    "v": 3,
+    "search": "exhaustive, x_0 = 0"
+  },
+  "references": [
+    "Phase 4 exhaustive one-starter cyclic search (ca/search/cyclic_starter.c); construction in ca/constructions/cyclic_starter.py; AI-assisted (Claude)"
+  ],
+  "seed": null,
+  "git": {
+    "commit": "b20bcef2909abd7d4be05cab5736eab456551599",
+    "dirty": false
+  },
+  "generated": "2026-10-25",
+  "file": "arrays/cyclic_starter_B_n20.txt",
+  "sha256": "72bc81f2b5a57986884e87fa9c076905128a12e2ce5634ddf8a5e36326fecd62",
+  "dont_cares": 0,
+  "verifiers": {
+    "ours (ca.verify numpy)": {
+      "exit": 0,
+      "summary": "VERIFIED: CA(N=63; t=3, k=21, v=3) - all 1330 column sets cover all 27 tuples"
+    },
+    "ca-tools": {
+      "tool": "ca-tools ca_verify.c (WSL)",
+      "exit": 0,
+      "output": [
+        "VERIFIED: CA(N=63; t=3, k=21, v=3) - all 1330 column sets fully cover all 27 tuples"
+      ],
+      "source_sha256": "b8db7a4d7a3d250b63f9e9cc97362eb5467fb874fb0d22e575d477179b77e2d1",
+      "binary_sha256": "5ddcfb043ca130358f9216159bc8262b6ecd4e758652cb382ce080f5eb72fd42"
+    },
+    "ours (ca_check.c)": {
+      "exit": 0
+    }
+  },
+  "snapshot": {
+    "table_N": 66,
+    "table_row_k": 22,
+    "table_source": "Cyclic (Colbourn)",
+    "status": "BELOW TABLE - run novelty checks before any claim"
+  },
+  "claim_status": "candidate improvement, novelty check incomplete (snapshot and Smolen 55fd905: 66). Not submitted; nothing outbound. See docs/results/CA63_3_21_3.md",
+  "verified": true
+}

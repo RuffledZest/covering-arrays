@@ -29,3 +29,6 @@ date,target,method,params,budget_min,seconds,result,N,k,table_N,note
 2026-10-25,A,exhaustive cyclic starter B,v=3 t=3 n=19,30,44.0,114 starters,60,20,59,first starter 0112120022002121100; ours verify=True
 2026-10-25,A,exhaustive cyclic starter A,v=3 t=3 n=20,30,193.8,960 starters,63,20,59,first starter 01120210120211000000; ours verify=True
 2026-10-25,A,exhaustive cyclic starter B,v=3 t=3 n=20,30,140.6,32 starters,63,21,66,first starter 01210221211222201110; ours verify=True
+2026-10-25,A (novelty),exhaustive cyclic starter B,v=3 t=3 n=21,15,509,none (exhaustive),66,22,66,tests whether Colbourn's k=22 entry is variant B: it is not
+2026-10-25,A (novelty),exhaustive cyclic starter C,v=3 t=3 n=21,40,547,none (exhaustive),63,21,66,variant C cannot give 63 at k=21
+2026-10-25,A (novelty),exhaustive cyclic starter C,v=3 t=3 n=22,40,1880,440 starters,66,22,66,"reproduces Cyclic (Colbourn) CAN(3,22,3)=66; C n=21+22 total 2427 s = 27 s OVER the 40-min budget"

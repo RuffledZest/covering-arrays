@@ -1,0 +1,51 @@
+{
+  "name": "cyclic_starter_A_n14",
+  "t": 3,
+  "k": 14,
+  "v": 3,
+  "N": 45,
+  "construction": "one-starter cyclic array, variant A",
+  "params": {
+    "starter": "01120200221010",
+    "variant": "A",
+    "v": 3,
+    "search": "exhaustive, x_0 = 0"
+  },
+  "references": [
+    "Phase 4 exhaustive one-starter cyclic search (ca/search/cyclic_starter.c); construction in ca/constructions/cyclic_starter.py; AI-assisted (Claude)"
+  ],
+  "seed": null,
+  "git": {
+    "commit": "b20bcef2909abd7d4be05cab5736eab456551599",
+    "dirty": false
+  },
+  "generated": "2026-10-25",
+  "file": "arrays/cyclic_starter_A_n14.txt",
+  "sha256": "ab5c4e8666a4a63516147542e3c8ea88ac4c01b962c863b1fe73a65dd7f01ad2",
+  "dont_cares": 0,
+  "verifiers": {
+    "ours (ca.verify numpy)": {
+      "exit": 0,
+      "summary": "VERIFIED: CA(N=45; t=3, k=14, v=3) - all 364 column sets cover all 27 tuples"
+    },
+    "ca-tools": {
+      "tool": "ca-tools ca_verify.c (WSL)",
+      "exit": 0,
+      "output": [
+        "VERIFIED: CA(N=45; t=3, k=14, v=3) - all 364 column sets fully cover all 27 tuples"
+      ],
+      "source_sha256": "b8db7a4d7a3d250b63f9e9cc97362eb5467fb874fb0d22e575d477179b77e2d1",
+      "binary_sha256": "5ddcfb043ca130358f9216159bc8262b6ecd4e758652cb382ce080f5eb72fd42"
+    },
+    "ours (ca_check.c)": {
+      "exit": 0
+    }
+  },
+  "snapshot": {
+    "table_N": 45,
+    "table_row_k": 14,
+    "table_source": "Cover starter (Colbourn, Torres-Jimenez)",
+    "status": "reproduced (N and k match a table row)"
+  },
+  "verified": true
+}
