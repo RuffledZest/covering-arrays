@@ -21,14 +21,15 @@ GF(q³)*, and any multiplier λ α^{−j} would do. For odd q, squaring works to
 
 **Implementation.** `ca/constructions/rms.py` (direct, via the trace in our own GF(q³) built over
 GF(q)) and `ca/constructions/cphf.rms_cphf` (as a 2-row CPHF). The tests check that both routes give
-the same rows. Any primitive α works, and different α give equivalent arrays. We use the smallest
+the same rows. Any primitive α works (the proof uses nothing else about α). We have not shown that different α
+give equivalent arrays. We use the smallest
 primitive element of our fixed field instance.
 
 **Table rows reproduced (exact):** q = 4 (127, k = 21), 5 (249, 31), 7 (685, 57), 8 (1023, 73),
 9 (1457, 91) and 11 (2661, 133), plus the fused rows v = 8 (1455, 91) and v = 10 (2659, 133).
 
 **Relevance.** Viewing the RMS array as a 2-row CPHF over PG(2, q) is the natural way to extend it
-(extra CPHF rows give extra column blocks). Lemma B still needs a full proof.
+(extra CPHF rows give extra column blocks). Lemma B is proved in `docs/proofs/rms-column-reversal.md`.
 
 **Cost note.** Building GF(q³) with our table-based field takes ~2 s for q = 9, 9 s for q = 11 and
 29 s for q = 13. Verifying the q = 11 array (2661 × 133) takes ~45 s with numpy.

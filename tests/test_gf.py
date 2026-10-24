@@ -89,6 +89,27 @@ def test_extension_contains_base_field(b, m):
     assert fixed == set(range(b))
 
 
+@pytest.mark.parametrize("b", [7, 8, 9])
+def test_large_cubic_extensions_sampled(b):
+    """GF(b^3) over GF(b) for the RMS records: axioms on 200k random triples (exhaustive is 1e8+),
+    inverses and the subfield exhaustively."""
+    E, B = extension(b, 3), GF(b)
+    q = E.order
+    rng = np.random.default_rng(b)
+    a, c, d = rng.integers(0, q, size=(3, 200_000))
+    A, M = E.add, E.mul
+    assert (A[a, c] == A[c, a]).all() and (M[a, c] == M[c, a]).all()
+    assert (A[A[a, c], d] == A[a, A[c, d]]).all()
+    assert (M[M[a, c], d] == M[a, M[c, d]]).all()
+    assert (M[a, A[c, d]] == A[M[a, c], M[a, d]]).all()
+    nz = np.arange(1, q)
+    assert (M[nz, E.inv[nz]] == 1).all() and (A[np.arange(q), E.neg] == 0).all()
+    r = np.arange(b)
+    x, y = np.meshgrid(r, r, indexing="ij")
+    assert (A[x, y] == B.add[x, y]).all() and (M[x, y] == B.mul[x, y]).all()
+    assert E.element_order(E.primitive) == q - 1
+
+
 def test_modulus_is_deterministic():
     assert find_modulus(2, 3) == (1, 1, 0, 1)  # x^3 + x + 1
     assert find_modulus(3, 2) == (2, 1, 1)  # x^2 + x + 2

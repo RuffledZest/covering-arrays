@@ -23,7 +23,8 @@ Date: 2026-10-24 · Status: **done, awaiting owner review**
 - **Found a false-positive bug in ca-tools' `ca_verify.py`** (out-of-range symbols can stand in for a
   missing tuple). It is written up with reproducers in `docs/upstream-notes/ca-tools.md`, together with the
   1-based shift difference. Nobody has been contacted.
-- 217 tests pass locally (Windows, Python 3.13). CI not run.
+- 232 tests passed locally at the review gate (Windows, Python 3.13). CI not run. (An earlier draft said
+  217; tests were added afterwards.)
 
 ## Pre-Phase-2 items
 
@@ -51,9 +52,13 @@ and `search_cphf.py`.
 
 **GF(q).** Our own table-based fields. Any field can be built as an extension of a smaller one, which
 the RMS trace map GF(q³) → GF(q) needs. The modulus is fixed (the smallest primitive polynomial), so instances
-are reproducible. Tests check every field axiom **exhaustively** on 27 fields (prime powers up to 64, and
-extensions such as GF(4³) over GF(4)), plus subfield embedding, Frobenius and generator order. The
-`galois` package was not needed.
+are reproducible. Tests check every field axiom **exhaustively** on 27 fields: GF(q) for
+q ∈ {2, 3, 4, 5, 7, 8, 9, 11, 13, 16, 17, 19, 23, 25, 27, 29, 31, 32, 49, 64}, plus the extensions
+GF(2³), GF(3³), GF(4³), GF(5³), GF(2²), GF(3²) and GF(4²) built over their base fields. They also check
+subfield embedding, Frobenius and generator order. The larger extensions used for records (GF(q³) for
+q = 7, 8, 9) are checked by **random sampling** of the axioms, since exhaustive associativity there
+needs 10⁸–10⁹ lookups. GF(11³) is not axiom-tested; arrays built on it are verified. The `galois`
+package was not needed.
 
 **Provenance.** `ca.provenance.save` writes `arrays/<name>.txt` and a `.json` sidecar with t, k, v, N,
 construction, parameters, references, git commit and dirty flag, seed, date, sha256, each verifier's
@@ -167,13 +172,37 @@ The owner confirmed independently that the bug is present at ca-tools commit 563
 - **Doubling targets in tier A need unpublished ingredients.** The t = 3, v = 3 and v = 6 doubling
   records double strength-3 arrays from "Cover starter (Colbourn, Torres-Jimenez)", "Torres Jimenez" and
   SA papers, with strength-2 arrays from Nurmela's tabu search. None of these are available, so those rows
-  could not be rebuilt. The formula check shows the table values are exactly N3 + (v−1)·N2 of the table's
-  own ingredients.
+  could not be rebuilt. The formula check (`docs/phase-2/fits.md`) shows these table values equal
+  N3 + (v−1)·N2 of the table's own ingredients. The exceptions are CAN(3, 14, 6) and CAN(3, 16, 6), which
+  are "postop NCK" and sit 2 and 1 rows below the formula.
 - **RMS paper not read directly.** The construction came from a follow-up paper's restatement. It matches
-  the table for every q built, but the reversal lemma is unproved by us.
+  the table for every q built. Both lemmas are now proved by us, but we have not compared our proof with RMS's.
+- **CPHF search outcomes are machine-dependent.** Seeds are fixed, but each run stops at a 10-minute
+  limit, so step counts (842,752 to 2,000,000 in the log) depend on the machine. No arrays came from
+  search, so no saved result depends on this.
 - **Big fields are slow.** GF(13³) takes 29 s to build with our tables, and verifying RMS q = 11 takes
   ~50 s. This is fine for now and would need a log-table field for q ≥ 13.
 - The t = 2 "orthogonal array fuse" rows (v = 16, 24) use Colbourn's 3-row Bose fusion, which was not implemented.
+
+## Review gate (CLAUDE.md §12), 2026-10-25
+
+A fresh reviewer sub-agent got CLAUDE.md, this report and the repo, but no working notes. It re-derived
+every count from the sidecars and CSVs, re-ran `fuse_analysis.py` (output unchanged) and the test suite
+(232 passed), and re-verified 12 saved arrays with both verifiers (8 chosen at random with seed 20261025,
+plus large ones and ones with don't-cares). All of those passed. It re-checked the proofs line by line
+and found no mathematical gaps. It found **no blockers**. Its findings and what was done:
+
+| # | finding | fix |
+| --- | --- | --- |
+| 1 | Report said 217 tests | Corrected to 232 at review time. |
+| 2–3 | Stale "reversal lemma unproved" text in this report, `phase-2-constructions.md` and the RMS note | Updated: the lemma is proved in `rms-column-reversal.md`. |
+| 4 | Three counting claims (cyclotomy fits, CK doubling matches, CCL 52/75) had no committed script | Added `scripts/phase2_fits.py`, output in `docs/phase-2/fits.md`: cyclotomy 50 rows, one fit each; doubling **111 of 117** (not "almost all"; 3 postop rows below, 3 v = 20 rows above the formula, the latter logged as a Phase 4 lead); CCL 52 of 75. Notes now cite it. |
+| 5 | `test_ck_doubling_needs_all_shifts` dropped only one block | The test now drops each shift block in turn. |
+| 6 | `test_rms_halves_alone_are_not_covering` tested only M | It now tests M and M′. |
+| 7 | Field-test claim vague; large GF(q³) used for records not axiom-tested | Wording lists the exact fields. Added sampled axiom tests (200k triples) for GF(7³), GF(8³), GF(9³). GF(11³) is stated as untested. |
+| 8 | Provenance: our verifier checked the in-memory array; dirty flag ignored `data/`; ca-tools binary unrecorded | `save()` now re-reads the written file. The dirty flag covers `data/` and `third_party/`. Sidecars record sha256 of the ca-tools source and binary. Arrays were regenerated. Also confirmed the vendored ca-tools files are byte-identical to upstream 563a2b4. |
+| 9 | CPHF search outcomes depend on machine speed (time limit) | Stated in caveats. No saved result depends on it. |
+| 10 | "Different α give equivalent arrays" unproved | Reworded: any primitive α works, and equivalence is not claimed. |
 
 ## Next step (after review)
 

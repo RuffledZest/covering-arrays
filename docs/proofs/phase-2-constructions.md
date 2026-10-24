@@ -1,8 +1,8 @@
 # Proofs for the Phase 2 constructions
 
 These are known results. The proofs are written out so that every array we save rests on an argument
-we have checked, not only on verified instances (CLAUDE.md). **One step is not proved here: the RMS
-column-reversal lemma (§5). It is flagged there.**
+we have checked, not only on verified instances (CLAUDE.md). The RMS column-reversal lemma (§5) was
+originally only cited. It is now proved in `rms-column-reversal.md`.
 
 Notation: GF(q) is the field of order q, t the strength, and "row x shows T on columns C" means
 x restricted to C equals T.

@@ -12,8 +12,13 @@ Des. 10 (2002) 217–238, Thm 4.1 (v = 2, the Roux construction) and Thm 4.5 (ge
 **Implementation.** `ca/constructions/doubling.py`.
 
 **Which table entries use it.** A script matched every t = 3 "Chateauneuf-Kreher doubling" row
-against N3(k/2) + (v − 1) N2(k/2), using the table's own best values as ingredients. Almost all
-match exactly (output kept in the Phase 2 report). Whether we can **build** them depends on having
+against N3(k/2) + (v − 1) N2(k/2), using the table's own best values as ingredients
+(`scripts/phase2_fits.py`, output in `docs/phase-2/fits.md`). **111 of 117** match exactly.
+- Three postop-NCK rows are 1–2 rows below the formula, as expected after post-optimisation.
+- Three v = 20 rows (k = 36, 38, 40) are 190–380 rows *above* it, meaning the table used older
+  ingredients. This is a possible lead, see `docs/phase-4/notes.md`.
+
+Whether we can **build** them depends on having
 the ingredient arrays:
 
 | v | k | N | ingredients | built? |

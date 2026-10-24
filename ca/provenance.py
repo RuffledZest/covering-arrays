@@ -24,7 +24,7 @@ from pathlib import Path
 import numpy as np
 
 from ca.records import best_known
-from ca.verify import WILD, cbackend, verify
+from ca.verify import WILD, cbackend, read_array, verify
 
 ROOT = Path(__file__).resolve().parent.parent
 ARRAYS = ROOT / "arrays"
@@ -37,7 +37,12 @@ def git_state() -> dict:
     def run(*args):
         return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True).stdout.strip()
 
-    return {"commit": run("rev-parse", "HEAD"), "dirty": bool(run("status", "--porcelain", "--", "ca", "scripts"))}
+    return {"commit": run("rev-parse", "HEAD"),
+            "dirty": bool(run("status", "--porcelain", "--", "ca", "scripts", "data", "third_party"))}
+
+
+def _sha256_file(path: Path) -> str | None:
+    return hashlib.sha256(path.read_bytes()).hexdigest() if path.exists() else None
 
 
 def array_text(a: np.ndarray) -> str:
@@ -48,15 +53,18 @@ def array_text(a: np.ndarray) -> str:
 def catools_check(path: Path, t: int, v: int) -> dict:
     native = BUILD / ("ca_verify-catools" + (".exe" if sys.platform == "win32" else ""))
     wsl_bin = BUILD / "ca_verify-catools-wsl"
+    src = CATOOLS_PY.with_name("ca_verify.c")
     if native.exists():
-        cmd, tool = [str(native), str(path), str(t), str(v)], "ca-tools ca_verify.c (native)"
+        cmd, tool, binary = [str(native), str(path), str(t), str(v)], "ca-tools ca_verify.c (native)", native
     elif sys.platform == "win32" and wsl_bin.exists():
         cmd = ["wsl", "-e", cbackend.to_wsl_path(wsl_bin), cbackend.to_wsl_path(path), str(t), str(v)]
-        tool = "ca-tools ca_verify.c (WSL)"
+        tool, binary = "ca-tools ca_verify.c (WSL)", wsl_bin
     else:
         cmd, tool = [sys.executable, "-I", str(CATOOLS_PY), str(path), str(t), str(v)], "ca-tools ca_verify.py"
+        binary, src = None, CATOOLS_PY
     proc = subprocess.run(cmd, capture_output=True, text=True)
-    return {"tool": tool, "exit": proc.returncode, "output": proc.stdout.strip().splitlines()[:1]}
+    return {"tool": tool, "exit": proc.returncode, "output": proc.stdout.strip().splitlines()[:1],
+            "source_sha256": _sha256_file(src), "binary_sha256": _sha256_file(binary) if binary else None}
 
 
 def compare_with_table(t: int, k: int, v: int, n: int) -> dict:
@@ -84,7 +92,7 @@ def save(a: np.ndarray, t: int, v: int, *, name: str, construction: str, params:
     path = folder / f"{name}.txt"
     path.write_text(text, encoding="utf-8", newline="\n")
 
-    ours = verify(a, t, v)
+    ours = verify(read_array(path), t, v)  # check what was written, not the in-memory array
     record = {
         "name": name,
         "t": t, "k": k, "v": v, "N": n,

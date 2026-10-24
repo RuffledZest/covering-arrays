@@ -15,7 +15,8 @@ powers would need the field version of A. Our `ca.gf` supports that, but it isn'
 below.
 
 **Matching table rows to types.** For every "Cyclotomy (Colbourn)" row with t = 3–4, v = 3–6 and
-N ≤ 3000, a script found exactly one (type, prime q) whose (N, k) formula fits. Rows reproduced exactly
+N ≤ 3000 (50 rows), `scripts/phase2_fits.py` finds exactly one (type, prime q) whose (N, k) formula fits
+(listed in `docs/phase-2/fits.md`). Rows reproduced exactly
 and verified (ours numpy, ours C, ca-tools C):
 
 | t | v | k | N | q | type |

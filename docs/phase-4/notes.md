@@ -32,6 +32,12 @@ before any claim.
 
 ## Other leads from Phase 2
 
+- **v = 20 doubling rows above their own formula** (found by the Phase 2 reviewer, re-derived in
+  `docs/phase-2/fits.md`): CAN(3, 36/38/40, 20) are 18677, 18753 and 19019 in the table. Doubling the
+  snapshot's current best ingredients would give 18487, 18563 and 18639. This is only a gain if the
+  ingredient arrays (CAN(3, 18–20, 20) and CAN(2, 18–20, 20)) actually exist as arrays. **Unverified**,
+  and outside the t = 3–4, v = 3–6 focus.
+
 - CPHF search: generic annealing got within 2 uncovered triples of the SMC CA(245; 3, 24, 5). An
   exact or SAT formulation of 2-row SCPHFs (determinant constraints, symmetry-broken) may close it.
 - Cyclotomy: CAN(3, 128, 6) ≤ 762 is not supported by the cyclotomy construction as described (we get

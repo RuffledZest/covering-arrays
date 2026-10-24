@@ -46,7 +46,8 @@ uses CMTW's form. Flagged for the reading of the paper, if we ever get it.
 2. A numeric check (`ca.records` values as ingredients, DCAN left free in [v−1, 3v]) matches the
    CMTW form for 52 of the 75 CCL entries in t = 3, v = 3–6 (v = 3: 15/16, v = 4: 2/2, v = 5: 0/1,
    v = 6: 35/56). A free DCAN makes this check permissive, so it is supporting evidence only.
-   Misses are expected because ingredient records improved after 2008.
+   Misses are expected because ingredient records improved after 2008. Re-run with
+   `python scripts/phase2_fits.py` (section 3 of `docs/phase-2/fits.md`).
 
 ## Why "hybrid" and why only "probable"
 

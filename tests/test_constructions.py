@@ -87,9 +87,12 @@ def test_ck_doubling_needs_all_shifts():
     q = 5
     d3, d2 = bush_oa(q, 3), bush_oa(q, 2)
     full = ck_double(d3, d2, q)
-    # dropping the block for one shift s must lose coverage
-    missing_one = full[: q**3 + (q - 2) * q**2]
-    assert not verify(missing_one, 3, q).ok
+    # dropping the block for any one shift s must lose coverage
+    n3, n2 = q**3, q**2
+    for s in range(1, q):
+        start = n3 + (s - 1) * n2
+        missing = np.delete(full, np.arange(start, start + n2), axis=0)
+        assert not verify(missing, 3, q).ok, s
     with pytest.raises(ValueError):
         ck_double(d3, d2[:, :3], q)
 
@@ -106,8 +109,10 @@ def test_rms(q):
 def test_rms_halves_alone_are_not_covering():
     q = 4
     a = rms_array(q)
-    m = a[: q**3 - 1]
-    assert not verify(np.vstack([m, np.zeros((1, m.shape[1]), dtype=int)]), 3, q).ok
+    n = q**3 - 1
+    zero = np.zeros((1, a.shape[1]), dtype=int)
+    for half in (a[:n], a[n:2 * n]):  # M and M' each miss the triples collinear in them
+        assert not verify(np.vstack([half, zero]), 3, q).ok
 
 
 def test_trace_is_in_base_field_and_balanced():
