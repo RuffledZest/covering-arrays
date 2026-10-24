@@ -4,10 +4,14 @@ Date: 2026-10-24 · Status: **done, awaiting owner review**
 
 ## Summary
 
-- **30 table rows reproduced exactly** (same N and same k as a snapshot row), every one built by our own
+- **35 table rows reproduced exactly** (same N and same k as a snapshot row), every one built by our own
   code and passing all three verifiers: ours (numpy), ours (C) and ca-tools `ca_verify.c`. Each has a
-  provenance sidecar in `arrays/`. That covers 17 Bush OAs, 5 Chateauneuf–Kreher doublings, 6 RMS arrays
-  and 2 fused RMS arrays. Three of the RMS rows were also built a second way, as CPHF expansions.
+  provenance sidecar in `arrays/`. That covers 17 Bush OAs, 5 Chateauneuf–Kreher doublings, 6 RMS arrays,
+  2 fused RMS arrays and 5 cyclotomic arrays. Three of the RMS rows were also built a second way, as CPHF
+  expansions.
+- **Cyclotomy: the table's CAN(3, 128, 6) ≤ 762 is not supported.** The only matching (q, type) is
+  q = 127, type 3a, and it fails verification (5334 column sets with gaps). Type 4a with q = 127 gives a
+  verified CA(768; 3, 128, 6). This agrees with an independent note in the ca-tools README.
 - **Fusion v = 7 → 6 (owner's request): a clean negative result.** All 8 fused arrays verify, but each
   is 5–1324 rows worse than the current v = 6 record. Table-wide, fusing any v = 7, 8 or 9 record never
   beats a t = 3–4, v = 6 record. The only ties are v = 6 records that are themselves fused v = 7 records.
@@ -70,9 +74,21 @@ python scripts/reproduce_phase2.py
 | CK doubling (Bush ingredients) | CAN(3,12,5)=225 ✓slice, (3,16,7)=637, (3,18,8)=960, (3,20,9)=1377, (3,24,11)=2541 (5) |
 | RMS | CAN(3,21,4)=127 ✓slice, (3,31,5)=249 ✓slice, (3,57,7)=685, (3,73,8)=1023, (3,91,9)=1457, (3,133,11)=2661 (6) |
 | RMS + fuse | CAN(3,91,8)=1455, CAN(3,133,10)=2659 (2) |
+| Cyclotomy (prime q; added after first review) | CAN(3,38,4)=152 ✓slice, (3,54,4)=212 ✓slice, (3,104,6)=624 ✓slice, (3,152,6)=906 ✓slice, (3,164,6)=978 ✓slice (5) |
 | CPHF expansion (RMS as 2-row CPHF) | same rows as RMS for q = 4, 5, 7 (3, not counted again) |
 
-Also built, but not records: RMS q = 3 (53 vs 45), and the eight v = 6 fusions below.
+Also built, but not records: RMS q = 3 (53 vs 45), cyclotomy q = 127 type 4a (768 vs the table's 762,
+see below), and the eight v = 6 fusions below.
+
+### Cyclotomy
+
+Prime-q types 1–4a, following Grömping Sec. 6.1 (`ca/constructions/cyclotomy.py`, note in
+`docs/reading-notes/cyclotomy.md`). For each small "Cyclotomy (Colbourn)" row in t = 3–4, v = 3–6, a script
+found the unique (type, q) fitting (N, k). All five t = 3 rows we built verify. The q = 127, v = 6 row does
+not: type 3a (the table's 762) has 5334 column sets with gaps, while type 4a (768) verifies. Caveats:
+another construction might reach 762, and we have not read Colbourn (2010) itself. But the ca-tools living
+table independently lists CAN(3, 128, 6) as failing a later check. The t = 4 cyclotomy rows (k ≥ 224) were
+not built: verifying C(224, 4) ≈ 10⁸ column sets is too slow for a quick check.
 Full list: `docs/phase-2/reproductions.csv`.
 
 ### Fusion to v = 6
@@ -119,9 +135,11 @@ which fits CLAUDE.md lesson 1. No arrays from search were saved.
 
 - `docs/proofs/phase-2-constructions.md`: proofs for the CPHF expansion lemma, Bush (including the
   even-q hyperoval column), fusion (our own proof for general t ≥ 2), CK doubling, and RMS Lemma A.
-  **RMS Lemma B (column reversal fixes every collinear triple) is cited from the paper, not proved.**
-  It is verified computationally for q ≤ 11 only. It should be proved in full.
-- Reading notes in `docs/reading-notes/`: one each for Bush, fuse, CK doubling, RMS, CPHF and CCL.
+  RMS Lemma B (column reversal fixes every collinear triple) is now **proved** in
+  `docs/proofs/rms-column-reversal.md` (written right after Phase 2).
+- Reading notes in `docs/reading-notes/`: one each for Bush, fuse, CK doubling, RMS, CPHF, cyclotomy and CCL.
+- Phase 4 lead recorded in `docs/phase-4/notes.md`: the top doubling targets depend on unpublished small
+  ingredient arrays. Building better ones (SAT or exact search where sizes allow) is a candidate direction.
 
 ## ca-tools discrepancies (for possible upstream reporting; not sent)
 
@@ -135,6 +153,10 @@ which fits CLAUDE.md lesson 1. No arrays from search were saved.
 
 Our pipeline is safe: provenance uses the ca-tools **C** build, and our verifier rejects out-of-range
 symbols. There is a regression test for item 1.
+
+A GitHub issue draft for item 1 is in `docs/upstream/ca-tools-issue-python-range-check.md`. It is short,
+with the reproducer, both outputs and a suggested range check, which we tried on a local copy. **Not posted.**
+The owner confirmed independently that the bug is present at ca-tools commit 563a2b4.
 
 ## What didn't work / caveats
 

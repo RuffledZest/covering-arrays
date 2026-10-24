@@ -98,11 +98,13 @@ are missing. ∎ (This is RMS Thm 2 for m = 3.)
 The column indices j ∈ {0, …, w − 1} give distinct points ⟨α^j⟩ of PG(2, q): α^w generates GF(q)*,
 so α^i and α^j are proportional iff i ≡ j (mod w).
 
-*Lemma B (NOT proved here; taken from RMS 2014).* With M′ = M with its columns reversed
-(j ↦ w − 1 − j), every triple of columns that is dependent in M is independent in M′.
+*Lemma B.* With M′ = M with its columns reversed (j ↦ w − 1 − j), every triple of columns that is
+dependent in M is independent in M′.
 
-**Status of Lemma B:** cited, not re-derived. It is checked computationally for every q we built
-(q = 2, 3, 4, 5, 7, 8, 9, 11): the full CA passes all verifiers. Lemma B should still be proved in full.
+**Status of Lemma B: proved** on 2026-10-25 (after Phase 2), in `docs/proofs/rms-column-reversal.md`.
+The key step is that inversion x ↦ x⁻¹ on GF(q³)* sends collinear triples of PG(2, q) to non-collinear
+ones, because GF(q³) has no elements of degree 2 over GF(q). Until then it was cited from the paper and
+checked computationally for q = 2, 3, 4, 5, 7, 8, 9, 11.
 
 Given Lemmas A and B, M on M′ plus the zero row covers every triple, so it is a CA(2q³ − 1; 3, w, q).
 

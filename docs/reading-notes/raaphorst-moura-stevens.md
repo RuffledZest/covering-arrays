@@ -15,8 +15,9 @@ q = 4, 5, 7, 8, 9, 11, 13, 16, 17, 19, …; for q = 3, 45 < 53, so not there.
 - one zero row.
 
 Columns are the points of PG(2, q). One block covers exactly the non-collinear triples, and the
-reversal sends every collinear triple to a non-collinear one. Proof status in
-`docs/proofs/phase-2-constructions.md` §5: Lemma A proved, the reversal lemma (B) cited, not re-proved.
+reversal sends every collinear triple to a non-collinear one. Both steps are now proved
+(`docs/proofs/rms-column-reversal.md`). The reversal works because it amounts to inversion x ↦ x⁻¹ on
+GF(q³)*, and any multiplier λ α^{−j} would do. For odd q, squaring works too.
 
 **Implementation.** `ca/constructions/rms.py` (direct, via the trace in our own GF(q³) built over
 GF(q)) and `ca/constructions/cphf.rms_cphf` (as a 2-row CPHF). The tests check that both routes give

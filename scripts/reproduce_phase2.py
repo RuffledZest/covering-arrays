@@ -23,6 +23,7 @@ sys.path.insert(0, str(ROOT))
 
 from ca.constructions.bush import bush_oa  # noqa: E402
 from ca.constructions.cphf import expand, rms_cphf, uncovered_sets  # noqa: E402
+from ca.constructions.cyclotomy import cyclotomy_ca  # noqa: E402
 from ca.constructions.doubling import ck_double  # noqa: E402
 from ca.constructions.fuse import fuse_times  # noqa: E402
 from ca.constructions.rms import rms_array  # noqa: E402
@@ -36,6 +37,7 @@ CKRS = "Colbourn, Keri, Rivas Soriano, Schlage-Puchta (2010), Lemma 3.1 (fuse)"
 CK = "Chateauneuf, Kreher (2002), J. Combin. Des. 10, 217-238, Thm 4.5"
 RMS = "Raaphorst, Moura, Stevens (2014), Des. Codes Cryptogr. 73, 949-968"
 SMC = "Sherwood, Martirosyan, Colbourn (2006), J. Combin. Des. 14, 202-213"
+CYC = "Colbourn (2010), Covering arrays from cyclotomy, Des. Codes Cryptogr. 55, 201-219; Groemping (2026) Sec. 6.1"
 
 
 def jobs():
@@ -79,6 +81,13 @@ def jobs():
     ]
     for name, build, t, src in fuse6:
         yield (name, build, t, 6, "fuse to v=6", {"ingredient": src}, [CKRS])
+
+    # Cyclotomy (prime q). q = 127 type 3a would be the table's CAN(3,128,6) <= 762 but fails
+    # verification (see docs/reading-notes/cyclotomy.md); type 4a with the same q gives 768.
+    for q, v, ctype in [(37, 4, "4a"), (53, 4, "3a"), (103, 6, "4a"), (151, 6, "3a"), (163, 6, "3a"),
+                        (127, 6, "4a")]:
+        yield (f"cyclotomy_t3_v{v}_q{q}_{ctype}", lambda q=q, v=v, ctype=ctype: cyclotomy_ca(q, v, ctype),
+               3, v, "Cyclotomy (Colbourn 2010)", {"q": q, "type": ctype, "primitive_root": "smallest"}, [CYC])
 
     # CPHF: RMS as a 2-row CPHF (independent determinant check, then expansion)
     for q in [4, 5, 7]:

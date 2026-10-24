@@ -176,6 +176,30 @@ def test_sherwood_expansion_size():
         expand(np.array([[[0, 1, 2]] * 3]), q, sherwood=True)
 
 
+# --- cyclotomy ------------------------------------------------------------------------------
+
+def test_cyclotomic_vector_matches_report_example():
+    from ca.constructions.cyclotomy import cyclotomic_vector
+
+    assert cyclotomic_vector(5, 4).tolist() == [0, 0, 1, 3, 2]  # Groemping (2026) Sec. 6.1
+
+
+@pytest.mark.parametrize("q,v,ctype,shape", [(37, 4, "4a", (152, 38)), (53, 4, "3a", (212, 54))])
+def test_cyclotomy_table_rows(q, v, ctype, shape):
+    from ca.constructions.cyclotomy import cyclotomy_ca
+
+    a = cyclotomy_ca(q, v, ctype)
+    assert a.shape == shape
+    assert verify(a, 3, v).ok
+
+
+def test_cyclotomy_q127_v6_type3_is_not_strength_3():
+    """The table's CAN(3,128,6) <= 762 would be q = 127 type 3a; even type 3 (127 columns) fails."""
+    from ca.constructions.cyclotomy import cyclotomy_ca
+
+    assert not verify(cyclotomy_ca(127, 6, "3"), 3, 6).ok
+
+
 # --- provenance comparison --------------------------------------------------------------
 
 def test_compare_with_table_statuses():
