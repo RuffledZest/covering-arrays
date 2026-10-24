@@ -1,0 +1,47 @@
+{
+  "name": "rms_q11",
+  "t": 3,
+  "k": 133,
+  "v": 11,
+  "N": 2661,
+  "construction": "Raaphorst-Moura-Stevens",
+  "params": {
+    "q": 11,
+    "alpha": "smallest primitive element of GF(q^3) = GF(q)[x]/(f), f from ca.gf"
+  },
+  "references": [
+    "Raaphorst, Moura, Stevens (2014), Des. Codes Cryptogr. 73, 949-968"
+  ],
+  "seed": null,
+  "git": {
+    "commit": "671dfb7e8529650e99276dc277202b5efc46a202",
+    "dirty": false
+  },
+  "generated": "2026-10-25",
+  "file": "arrays/rms_q11.txt",
+  "sha256": "74da570ff697c01aa76ee9209971b9466b3789253a1c6b6c6eef96af5aa633c5",
+  "dont_cares": 0,
+  "verifiers": {
+    "ours (ca.verify numpy)": {
+      "exit": 0,
+      "summary": "VERIFIED: CA(N=2661; t=3, k=133, v=11) - all 383306 column sets cover all 1331 tuples"
+    },
+    "ca-tools": {
+      "tool": "ca-tools ca_verify.c (WSL)",
+      "exit": 0,
+      "output": [
+        "VERIFIED: CA(N=2661; t=3, k=133, v=11) - all 383306 column sets fully cover all 1331 tuples"
+      ]
+    },
+    "ours (ca_check.c)": {
+      "exit": 0
+    }
+  },
+  "snapshot": {
+    "table_N": 2661,
+    "table_row_k": 133,
+    "table_source": "Raaphorst-Moura-Stevens",
+    "status": "reproduced (N and k match a table row)"
+  },
+  "verified": true
+}

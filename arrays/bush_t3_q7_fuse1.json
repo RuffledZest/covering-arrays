@@ -1,0 +1,46 @@
+{
+  "name": "bush_t3_q7_fuse1",
+  "t": 3,
+  "k": 8,
+  "v": 6,
+  "N": 341,
+  "construction": "fuse to v=6",
+  "params": {
+    "ingredient": "Bush OA(343; 3, 8, 7)"
+  },
+  "references": [
+    "Colbourn, Keri, Rivas Soriano, Schlage-Puchta (2010), Lemma 3.1 (fuse)"
+  ],
+  "seed": null,
+  "git": {
+    "commit": "671dfb7e8529650e99276dc277202b5efc46a202",
+    "dirty": false
+  },
+  "generated": "2026-10-25",
+  "file": "arrays/bush_t3_q7_fuse1.txt",
+  "sha256": "ff9b5483b0d19dfe893194e3326a4cdaefc178ee866dc9eda27fa7fae7b55e2f",
+  "dont_cares": 47,
+  "verifiers": {
+    "ours (ca.verify numpy)": {
+      "exit": 0,
+      "summary": "VERIFIED: CA(N=341; t=3, k=8, v=6) - all 56 column sets cover all 216 tuples"
+    },
+    "ca-tools": {
+      "tool": "ca-tools ca_verify.c (WSL)",
+      "exit": 0,
+      "output": [
+        "VERIFIED: CA(N=341; t=3, k=8, v=6) - all 56 column sets fully cover all 216 tuples"
+      ]
+    },
+    "ours (ca_check.c)": {
+      "exit": 0
+    }
+  },
+  "snapshot": {
+    "table_N": 301,
+    "table_row_k": 8,
+    "table_source": "Torres Jimenez",
+    "status": "above table by 40"
+  },
+  "verified": true
+}

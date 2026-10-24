@@ -1,0 +1,48 @@
+{
+  "name": "rms_q9_fuse1",
+  "t": 3,
+  "k": 91,
+  "v": 8,
+  "N": 1455,
+  "construction": "Raaphorst-Moura-Stevens + fuse",
+  "params": {
+    "q": 9,
+    "fuse_steps": 1
+  },
+  "references": [
+    "Raaphorst, Moura, Stevens (2014), Des. Codes Cryptogr. 73, 949-968",
+    "Colbourn, Keri, Rivas Soriano, Schlage-Puchta (2010), Lemma 3.1 (fuse)"
+  ],
+  "seed": null,
+  "git": {
+    "commit": "671dfb7e8529650e99276dc277202b5efc46a202",
+    "dirty": false
+  },
+  "generated": "2026-10-25",
+  "file": "arrays/rms_q9_fuse1.txt",
+  "sha256": "2ef0927e6acd66c9f67476d64b6b47821a1cdbbb766f0ee13393388f79b04de4",
+  "dont_cares": 1599,
+  "verifiers": {
+    "ours (ca.verify numpy)": {
+      "exit": 0,
+      "summary": "VERIFIED: CA(N=1455; t=3, k=91, v=8) - all 121485 column sets cover all 512 tuples"
+    },
+    "ca-tools": {
+      "tool": "ca-tools ca_verify.c (WSL)",
+      "exit": 0,
+      "output": [
+        "VERIFIED: CA(N=1455; t=3, k=91, v=8) - all 121485 column sets fully cover all 512 tuples"
+      ]
+    },
+    "ours (ca_check.c)": {
+      "exit": 0
+    }
+  },
+  "snapshot": {
+    "table_N": 1455,
+    "table_row_k": 91,
+    "table_source": "Raaphorst-Moura-Stevens fuse",
+    "status": "reproduced (N and k match a table row)"
+  },
+  "verified": true
+}

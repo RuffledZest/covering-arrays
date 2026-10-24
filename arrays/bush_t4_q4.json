@@ -1,0 +1,47 @@
+{
+  "name": "bush_t4_q4",
+  "t": 4,
+  "k": 5,
+  "v": 4,
+  "N": 256,
+  "construction": "Bush orthogonal array",
+  "params": {
+    "q": 4,
+    "t": 4
+  },
+  "references": [
+    "Bush (1952), Ann. Math. Statist. 23, 426-434"
+  ],
+  "seed": null,
+  "git": {
+    "commit": "671dfb7e8529650e99276dc277202b5efc46a202",
+    "dirty": false
+  },
+  "generated": "2026-10-25",
+  "file": "arrays/bush_t4_q4.txt",
+  "sha256": "f946ebb1f8a7fe58a677d711cb25f7be5400f3580cee4d7246dc686d80df896a",
+  "dont_cares": 0,
+  "verifiers": {
+    "ours (ca.verify numpy)": {
+      "exit": 0,
+      "summary": "VERIFIED: CA(N=256; t=4, k=5, v=4) - all 5 column sets cover all 256 tuples"
+    },
+    "ca-tools": {
+      "tool": "ca-tools ca_verify.c (WSL)",
+      "exit": 0,
+      "output": [
+        "VERIFIED: CA(N=256; t=4, k=5, v=4) - all 5 column sets fully cover all 256 tuples"
+      ]
+    },
+    "ours (ca_check.c)": {
+      "exit": 0
+    }
+  },
+  "snapshot": {
+    "table_N": 256,
+    "table_row_k": 5,
+    "table_source": "Derive from strength 5",
+    "status": "reproduced (N and k match a table row)"
+  },
+  "verified": true
+}

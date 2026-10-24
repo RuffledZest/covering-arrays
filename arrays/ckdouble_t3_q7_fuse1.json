@@ -1,0 +1,46 @@
+{
+  "name": "ckdouble_t3_q7_fuse1",
+  "t": 3,
+  "k": 16,
+  "v": 6,
+  "N": 635,
+  "construction": "fuse to v=6",
+  "params": {
+    "ingredient": "CK doubling CA(637; 3, 16, 7)"
+  },
+  "references": [
+    "Colbourn, Keri, Rivas Soriano, Schlage-Puchta (2010), Lemma 3.1 (fuse)"
+  ],
+  "seed": null,
+  "git": {
+    "commit": "671dfb7e8529650e99276dc277202b5efc46a202",
+    "dirty": false
+  },
+  "generated": "2026-10-25",
+  "file": "arrays/ckdouble_t3_q7_fuse1.txt",
+  "sha256": "357a282d0998c131402dbde458c1a77f2035404b89c79b8d485dcf9e5df1f14e",
+  "dont_cares": 178,
+  "verifiers": {
+    "ours (ca.verify numpy)": {
+      "exit": 0,
+      "summary": "VERIFIED: CA(N=635; t=3, k=16, v=6) - all 560 column sets cover all 216 tuples"
+    },
+    "ca-tools": {
+      "tool": "ca-tools ca_verify.c (WSL)",
+      "exit": 0,
+      "output": [
+        "VERIFIED: CA(N=635; t=3, k=16, v=6) - all 560 column sets fully cover all 216 tuples"
+      ]
+    },
+    "ours (ca_check.c)": {
+      "exit": 0
+    }
+  },
+  "snapshot": {
+    "table_N": 510,
+    "table_row_k": 16,
+    "table_source": "Chateauneuf-Kreher doubling postop NCK",
+    "status": "above table by 125"
+  },
+  "verified": true
+}

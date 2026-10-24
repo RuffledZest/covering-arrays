@@ -1,0 +1,43 @@
+name,t,k,v,N,construction,verified,table_N,table_row_k,table_source,status,dont_cares
+bush_t2_q3,2,4,3,9,Bush orthogonal array,True,9,4,orthogonal array,reproduced (N and k match a table row),0
+bush_t2_q4,2,5,4,16,Bush orthogonal array,True,16,5,Derive from strength 3,reproduced (N and k match a table row),0
+bush_t2_q5,2,6,5,25,Bush orthogonal array,True,25,6,orthogonal array,reproduced (N and k match a table row),0
+bush_t2_q7,2,8,7,49,Bush orthogonal array,True,49,8,orthogonal array,reproduced (N and k match a table row),0
+bush_t2_q8,2,9,8,64,Bush orthogonal array,True,64,9,Derive from strength 3,reproduced (N and k match a table row),0
+bush_t2_q9,2,10,9,81,Bush orthogonal array,True,81,10,orthogonal array,reproduced (N and k match a table row),0
+bush_t3_q3,3,4,3,27,Bush orthogonal array,True,27,4,orthogonal array,reproduced (N and k match a table row),0
+bush_t3_q4,3,6,4,64,Bush orthogonal array,True,64,6,orthogonal array,reproduced (N and k match a table row),0
+bush_t3_q5,3,6,5,125,Bush orthogonal array,True,125,6,orthogonal array,reproduced (N and k match a table row),0
+bush_t3_q7,3,8,7,343,Bush orthogonal array,True,343,8,orthogonal array,reproduced (N and k match a table row),0
+bush_t3_q8,3,10,8,512,Bush orthogonal array,True,512,10,orthogonal array,reproduced (N and k match a table row),0
+bush_t3_q9,3,10,9,729,Bush orthogonal array,True,729,10,orthogonal array,reproduced (N and k match a table row),0
+bush_t4_q4,4,5,4,256,Bush orthogonal array,True,256,5,Derive from strength 5,reproduced (N and k match a table row),0
+bush_t4_q5,4,6,5,625,Bush orthogonal array,True,625,6,orthogonal array,reproduced (N and k match a table row),0
+bush_t4_q7,4,8,7,2401,Bush orthogonal array,True,2401,8,orthogonal array,reproduced (N and k match a table row),0
+bush_t4_q8,4,9,8,4096,Bush orthogonal array,True,4096,9,orthogonal array,reproduced (N and k match a table row),0
+bush_t5_q5,5,6,5,3125,Bush orthogonal array,True,3125,6,orthogonal array,reproduced (N and k match a table row),0
+ckdouble_t3_q5,3,12,5,225,Chateauneuf-Kreher doubling,True,225,12,Chateauneuf-Kreher doubling,reproduced (N and k match a table row),0
+ckdouble_t3_q7,3,16,7,637,Chateauneuf-Kreher doubling,True,637,16,Chateauneuf-Kreher doubling,reproduced (N and k match a table row),0
+ckdouble_t3_q8,3,18,8,960,Chateauneuf-Kreher doubling,True,960,18,Chateauneuf-Kreher doubling,reproduced (N and k match a table row),0
+ckdouble_t3_q9,3,20,9,1377,Chateauneuf-Kreher doubling,True,1377,20,Chateauneuf-Kreher doubling,reproduced (N and k match a table row),0
+ckdouble_t3_q11,3,24,11,2541,Chateauneuf-Kreher doubling,True,2541,24,Chateauneuf-Kreher doubling,reproduced (N and k match a table row),0
+rms_q3,3,13,3,53,Raaphorst-Moura-Stevens,True,45,14,"Cover starter (Colbourn, Torres-Jimenez)",above table by 8,0
+rms_q4,3,21,4,127,Raaphorst-Moura-Stevens,True,127,21,Raaphorst-Moura-Stevens,reproduced (N and k match a table row),0
+rms_q5,3,31,5,249,Raaphorst-Moura-Stevens,True,249,31,Raaphorst-Moura-Stevens,reproduced (N and k match a table row),0
+rms_q7,3,57,7,685,Raaphorst-Moura-Stevens,True,685,57,Raaphorst-Moura-Stevens,reproduced (N and k match a table row),0
+rms_q8,3,73,8,1023,Raaphorst-Moura-Stevens,True,1023,73,Raaphorst-Moura-Stevens,reproduced (N and k match a table row),0
+rms_q9,3,91,9,1457,Raaphorst-Moura-Stevens,True,1457,91,Raaphorst-Moura-Stevens,reproduced (N and k match a table row),0
+rms_q11,3,133,11,2661,Raaphorst-Moura-Stevens,True,2661,133,Raaphorst-Moura-Stevens,reproduced (N and k match a table row),0
+rms_q9_fuse1,3,91,8,1455,Raaphorst-Moura-Stevens + fuse,True,1455,91,Raaphorst-Moura-Stevens fuse,reproduced (N and k match a table row),1599
+rms_q11_fuse1,3,133,10,2659,Raaphorst-Moura-Stevens + fuse,True,2659,133,Raaphorst-Moura-Stevens fuse,reproduced (N and k match a table row),2879
+bush_t2_q7_fuse1,2,8,6,47,fuse to v=6,True,42,8,tabu search (Nurmela),above table by 5,5
+bush_t3_q7_fuse1,3,8,6,341,fuse to v=6,True,301,8,Torres Jimenez,above table by 40,47
+bush_t4_q7_fuse1,4,8,6,2399,fuse to v=6,True,1975,8,orthogonal array fuse postop NCK,above table by 424,341
+bush_t3_q8_fuse2,3,10,6,508,fuse to v=6,True,380,10,Torres Jimenez,above table by 128,248
+bush_t4_q8_fuse2,4,9,6,4092,fuse to v=6,True,2768,9,Density (Bryce-Colbourn) postop NCK,above table by 1324,1020
+ckdouble_t3_q7_fuse1,3,16,6,635,fuse to v=6,True,510,16,Chateauneuf-Kreher doubling postop NCK,above table by 125,178
+rms_q7_fuse1,3,57,6,683,fuse to v=6,True,624,104,Cyclotomy (Colbourn),above table by 59,767
+rms_q8_fuse2,3,73,6,1019,fuse to v=6,True,624,104,Cyclotomy (Colbourn),above table by 395,1887
+cphf_rms_q4,3,21,4,127,CPHF expansion (RMS as a 2-row CPHF),True,127,21,Raaphorst-Moura-Stevens,reproduced (N and k match a table row),0
+cphf_rms_q5,3,31,5,249,CPHF expansion (RMS as a 2-row CPHF),True,249,31,Raaphorst-Moura-Stevens,reproduced (N and k match a table row),0
+cphf_rms_q7,3,57,7,685,CPHF expansion (RMS as a 2-row CPHF),True,685,57,Raaphorst-Moura-Stevens,reproduced (N and k match a table row),0

@@ -1,0 +1,47 @@
+{
+  "name": "bush_t3_q7",
+  "t": 3,
+  "k": 8,
+  "v": 7,
+  "N": 343,
+  "construction": "Bush orthogonal array",
+  "params": {
+    "q": 7,
+    "t": 3
+  },
+  "references": [
+    "Bush (1952), Ann. Math. Statist. 23, 426-434"
+  ],
+  "seed": null,
+  "git": {
+    "commit": "671dfb7e8529650e99276dc277202b5efc46a202",
+    "dirty": false
+  },
+  "generated": "2026-10-25",
+  "file": "arrays/bush_t3_q7.txt",
+  "sha256": "cc4f7a697d18f9519c8fb543ac2a8a97a7dd682a1a6a2bf081e609da8533dbf4",
+  "dont_cares": 0,
+  "verifiers": {
+    "ours (ca.verify numpy)": {
+      "exit": 0,
+      "summary": "VERIFIED: CA(N=343; t=3, k=8, v=7) - all 56 column sets cover all 343 tuples"
+    },
+    "ca-tools": {
+      "tool": "ca-tools ca_verify.c (WSL)",
+      "exit": 0,
+      "output": [
+        "VERIFIED: CA(N=343; t=3, k=8, v=7) - all 56 column sets fully cover all 343 tuples"
+      ]
+    },
+    "ours (ca_check.c)": {
+      "exit": 0
+    }
+  },
+  "snapshot": {
+    "table_N": 343,
+    "table_row_k": 8,
+    "table_source": "orthogonal array",
+    "status": "reproduced (N and k match a table row)"
+  },
+  "verified": true
+}

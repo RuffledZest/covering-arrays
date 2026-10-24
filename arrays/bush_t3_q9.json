@@ -1,0 +1,47 @@
+{
+  "name": "bush_t3_q9",
+  "t": 3,
+  "k": 10,
+  "v": 9,
+  "N": 729,
+  "construction": "Bush orthogonal array",
+  "params": {
+    "q": 9,
+    "t": 3
+  },
+  "references": [
+    "Bush (1952), Ann. Math. Statist. 23, 426-434"
+  ],
+  "seed": null,
+  "git": {
+    "commit": "671dfb7e8529650e99276dc277202b5efc46a202",
+    "dirty": false
+  },
+  "generated": "2026-10-25",
+  "file": "arrays/bush_t3_q9.txt",
+  "sha256": "7369ab6fb7881c69b5791ffed0f989b63582d2a83c4a0ee3bbb308d1ec8c1d60",
+  "dont_cares": 0,
+  "verifiers": {
+    "ours (ca.verify numpy)": {
+      "exit": 0,
+      "summary": "VERIFIED: CA(N=729; t=3, k=10, v=9) - all 120 column sets cover all 729 tuples"
+    },
+    "ca-tools": {
+      "tool": "ca-tools ca_verify.c (WSL)",
+      "exit": 0,
+      "output": [
+        "VERIFIED: CA(N=729; t=3, k=10, v=9) - all 120 column sets fully cover all 729 tuples"
+      ]
+    },
+    "ours (ca_check.c)": {
+      "exit": 0
+    }
+  },
+  "snapshot": {
+    "table_N": 729,
+    "table_row_k": 10,
+    "table_source": "orthogonal array",
+    "status": "reproduced (N and k match a table row)"
+  },
+  "verified": true
+}

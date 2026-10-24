@@ -1,0 +1,47 @@
+{
+  "name": "bush_t4_q8",
+  "t": 4,
+  "k": 9,
+  "v": 8,
+  "N": 4096,
+  "construction": "Bush orthogonal array",
+  "params": {
+    "q": 8,
+    "t": 4
+  },
+  "references": [
+    "Bush (1952), Ann. Math. Statist. 23, 426-434"
+  ],
+  "seed": null,
+  "git": {
+    "commit": "671dfb7e8529650e99276dc277202b5efc46a202",
+    "dirty": false
+  },
+  "generated": "2026-10-25",
+  "file": "arrays/bush_t4_q8.txt",
+  "sha256": "f93426cfe892c8850d5f528330c854c4f0cde4ef488b2de97bc8b430a2a1b0d7",
+  "dont_cares": 0,
+  "verifiers": {
+    "ours (ca.verify numpy)": {
+      "exit": 0,
+      "summary": "VERIFIED: CA(N=4096; t=4, k=9, v=8) - all 126 column sets cover all 4096 tuples"
+    },
+    "ca-tools": {
+      "tool": "ca-tools ca_verify.c (WSL)",
+      "exit": 0,
+      "output": [
+        "VERIFIED: CA(N=4096; t=4, k=9, v=8) - all 126 column sets fully cover all 4096 tuples"
+      ]
+    },
+    "ours (ca_check.c)": {
+      "exit": 0
+    }
+  },
+  "snapshot": {
+    "table_N": 4096,
+    "table_row_k": 9,
+    "table_source": "orthogonal array",
+    "status": "reproduced (N and k match a table row)"
+  },
+  "verified": true
+}

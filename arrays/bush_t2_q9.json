@@ -1,0 +1,47 @@
+{
+  "name": "bush_t2_q9",
+  "t": 2,
+  "k": 10,
+  "v": 9,
+  "N": 81,
+  "construction": "Bush orthogonal array",
+  "params": {
+    "q": 9,
+    "t": 2
+  },
+  "references": [
+    "Bush (1952), Ann. Math. Statist. 23, 426-434"
+  ],
+  "seed": null,
+  "git": {
+    "commit": "671dfb7e8529650e99276dc277202b5efc46a202",
+    "dirty": false
+  },
+  "generated": "2026-10-25",
+  "file": "arrays/bush_t2_q9.txt",
+  "sha256": "e6ed5335224010d939a5fd0f9251d04f649db930ee77f697d5f99ea624cd437a",
+  "dont_cares": 0,
+  "verifiers": {
+    "ours (ca.verify numpy)": {
+      "exit": 0,
+      "summary": "VERIFIED: CA(N=81; t=2, k=10, v=9) - all 45 column sets cover all 81 tuples"
+    },
+    "ca-tools": {
+      "tool": "ca-tools ca_verify.c (WSL)",
+      "exit": 0,
+      "output": [
+        "VERIFIED: CA(N=81; t=2, k=10, v=9) - all 45 column sets fully cover all 81 tuples"
+      ]
+    },
+    "ours (ca_check.c)": {
+      "exit": 0
+    }
+  },
+  "snapshot": {
+    "table_N": 81,
+    "table_row_k": 10,
+    "table_source": "orthogonal array",
+    "status": "reproduced (N and k match a table row)"
+  },
+  "verified": true
+}

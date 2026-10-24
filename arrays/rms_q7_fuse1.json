@@ -1,0 +1,46 @@
+{
+  "name": "rms_q7_fuse1",
+  "t": 3,
+  "k": 57,
+  "v": 6,
+  "N": 683,
+  "construction": "fuse to v=6",
+  "params": {
+    "ingredient": "RMS CA(685; 3, 57, 7)"
+  },
+  "references": [
+    "Colbourn, Keri, Rivas Soriano, Schlage-Puchta (2010), Lemma 3.1 (fuse)"
+  ],
+  "seed": null,
+  "git": {
+    "commit": "671dfb7e8529650e99276dc277202b5efc46a202",
+    "dirty": false
+  },
+  "generated": "2026-10-25",
+  "file": "arrays/rms_q7_fuse1.txt",
+  "sha256": "6e6addfdbb383cb91a9782bdb3357e6cac9b0480e22107df689239de0ebe6235",
+  "dont_cares": 767,
+  "verifiers": {
+    "ours (ca.verify numpy)": {
+      "exit": 0,
+      "summary": "VERIFIED: CA(N=683; t=3, k=57, v=6) - all 29260 column sets cover all 216 tuples"
+    },
+    "ca-tools": {
+      "tool": "ca-tools ca_verify.c (WSL)",
+      "exit": 0,
+      "output": [
+        "VERIFIED: CA(N=683; t=3, k=57, v=6) - all 29260 column sets fully cover all 216 tuples"
+      ]
+    },
+    "ours (ca_check.c)": {
+      "exit": 0
+    }
+  },
+  "snapshot": {
+    "table_N": 624,
+    "table_row_k": 104,
+    "table_source": "Cyclotomy (Colbourn)",
+    "status": "above table by 59"
+  },
+  "verified": true
+}

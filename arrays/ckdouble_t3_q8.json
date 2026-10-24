@@ -1,0 +1,48 @@
+{
+  "name": "ckdouble_t3_q8",
+  "t": 3,
+  "k": 18,
+  "v": 8,
+  "N": 960,
+  "construction": "Chateauneuf-Kreher doubling",
+  "params": {
+    "D3": "Bush OA(8^3; 3, 9, 8) (first 9 columns)",
+    "D2": "Bush OA(8^2; 2, 9, 8) (first 9 columns)"
+  },
+  "references": [
+    "Chateauneuf, Kreher (2002), J. Combin. Des. 10, 217-238, Thm 4.5",
+    "Bush (1952), Ann. Math. Statist. 23, 426-434"
+  ],
+  "seed": null,
+  "git": {
+    "commit": "671dfb7e8529650e99276dc277202b5efc46a202",
+    "dirty": false
+  },
+  "generated": "2026-10-25",
+  "file": "arrays/ckdouble_t3_q8.txt",
+  "sha256": "fa9ac9a91ca31e17be65980d00f6ef8e88d3b54b7081b5b1b20deeb1a99bd147",
+  "dont_cares": 0,
+  "verifiers": {
+    "ours (ca.verify numpy)": {
+      "exit": 0,
+      "summary": "VERIFIED: CA(N=960; t=3, k=18, v=8) - all 816 column sets cover all 512 tuples"
+    },
+    "ca-tools": {
+      "tool": "ca-tools ca_verify.c (WSL)",
+      "exit": 0,
+      "output": [
+        "VERIFIED: CA(N=960; t=3, k=18, v=8) - all 816 column sets fully cover all 512 tuples"
+      ]
+    },
+    "ours (ca_check.c)": {
+      "exit": 0
+    }
+  },
+  "snapshot": {
+    "table_N": 960,
+    "table_row_k": 18,
+    "table_source": "Chateauneuf-Kreher doubling",
+    "status": "reproduced (N and k match a table row)"
+  },
+  "verified": true
+}

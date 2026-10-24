@@ -1,0 +1,47 @@
+{
+  "name": "bush_t2_q8",
+  "t": 2,
+  "k": 9,
+  "v": 8,
+  "N": 64,
+  "construction": "Bush orthogonal array",
+  "params": {
+    "q": 8,
+    "t": 2
+  },
+  "references": [
+    "Bush (1952), Ann. Math. Statist. 23, 426-434"
+  ],
+  "seed": null,
+  "git": {
+    "commit": "671dfb7e8529650e99276dc277202b5efc46a202",
+    "dirty": false
+  },
+  "generated": "2026-10-25",
+  "file": "arrays/bush_t2_q8.txt",
+  "sha256": "2e4577c909622b2d8f8fa73701772a50a5ec39302113f360a08d26049211a727",
+  "dont_cares": 0,
+  "verifiers": {
+    "ours (ca.verify numpy)": {
+      "exit": 0,
+      "summary": "VERIFIED: CA(N=64; t=2, k=9, v=8) - all 36 column sets cover all 64 tuples"
+    },
+    "ca-tools": {
+      "tool": "ca-tools ca_verify.c (WSL)",
+      "exit": 0,
+      "output": [
+        "VERIFIED: CA(N=64; t=2, k=9, v=8) - all 36 column sets fully cover all 64 tuples"
+      ]
+    },
+    "ours (ca_check.c)": {
+      "exit": 0
+    }
+  },
+  "snapshot": {
+    "table_N": 64,
+    "table_row_k": 9,
+    "table_source": "Derive from strength 3",
+    "status": "reproduced (N and k match a table row)"
+  },
+  "verified": true
+}

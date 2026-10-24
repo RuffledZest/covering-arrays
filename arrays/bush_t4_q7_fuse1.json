@@ -1,0 +1,46 @@
+{
+  "name": "bush_t4_q7_fuse1",
+  "t": 4,
+  "k": 8,
+  "v": 6,
+  "N": 2399,
+  "construction": "fuse to v=6",
+  "params": {
+    "ingredient": "Bush OA(2401; 4, 8, 7)"
+  },
+  "references": [
+    "Colbourn, Keri, Rivas Soriano, Schlage-Puchta (2010), Lemma 3.1 (fuse)"
+  ],
+  "seed": null,
+  "git": {
+    "commit": "671dfb7e8529650e99276dc277202b5efc46a202",
+    "dirty": false
+  },
+  "generated": "2026-10-25",
+  "file": "arrays/bush_t4_q7_fuse1.txt",
+  "sha256": "2bc57d542e831ee415660f642a3b3210b666bcd5548b67062b1a803bcbee4272",
+  "dont_cares": 341,
+  "verifiers": {
+    "ours (ca.verify numpy)": {
+      "exit": 0,
+      "summary": "VERIFIED: CA(N=2399; t=4, k=8, v=6) - all 70 column sets cover all 1296 tuples"
+    },
+    "ca-tools": {
+      "tool": "ca-tools ca_verify.c (WSL)",
+      "exit": 0,
+      "output": [
+        "VERIFIED: CA(N=2399; t=4, k=8, v=6) - all 70 column sets fully cover all 1296 tuples"
+      ]
+    },
+    "ours (ca_check.c)": {
+      "exit": 0
+    }
+  },
+  "snapshot": {
+    "table_N": 1975,
+    "table_row_k": 8,
+    "table_source": "orthogonal array fuse postop NCK",
+    "status": "above table by 424"
+  },
+  "verified": true
+}

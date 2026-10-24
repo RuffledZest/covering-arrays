@@ -1,0 +1,46 @@
+{
+  "name": "bush_t4_q8_fuse2",
+  "t": 4,
+  "k": 9,
+  "v": 6,
+  "N": 4092,
+  "construction": "fuse to v=6",
+  "params": {
+    "ingredient": "Bush OA(4096; 4, 9, 8)"
+  },
+  "references": [
+    "Colbourn, Keri, Rivas Soriano, Schlage-Puchta (2010), Lemma 3.1 (fuse)"
+  ],
+  "seed": null,
+  "git": {
+    "commit": "671dfb7e8529650e99276dc277202b5efc46a202",
+    "dirty": false
+  },
+  "generated": "2026-10-25",
+  "file": "arrays/bush_t4_q8_fuse2.txt",
+  "sha256": "8d122d58e69d93a9d173421e2304c41e07e50f9e4a401ac0ad6fdfbd06c6a11b",
+  "dont_cares": 1020,
+  "verifiers": {
+    "ours (ca.verify numpy)": {
+      "exit": 0,
+      "summary": "VERIFIED: CA(N=4092; t=4, k=9, v=6) - all 126 column sets cover all 1296 tuples"
+    },
+    "ca-tools": {
+      "tool": "ca-tools ca_verify.c (WSL)",
+      "exit": 0,
+      "output": [
+        "VERIFIED: CA(N=4092; t=4, k=9, v=6) - all 126 column sets fully cover all 1296 tuples"
+      ]
+    },
+    "ours (ca_check.c)": {
+      "exit": 0
+    }
+  },
+  "snapshot": {
+    "table_N": 2768,
+    "table_row_k": 9,
+    "table_source": "Density (Bryce-Colbourn) postop NCK",
+    "status": "above table by 1324"
+  },
+  "verified": true
+}

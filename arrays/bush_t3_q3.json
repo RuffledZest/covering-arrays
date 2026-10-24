@@ -1,0 +1,47 @@
+{
+  "name": "bush_t3_q3",
+  "t": 3,
+  "k": 4,
+  "v": 3,
+  "N": 27,
+  "construction": "Bush orthogonal array",
+  "params": {
+    "q": 3,
+    "t": 3
+  },
+  "references": [
+    "Bush (1952), Ann. Math. Statist. 23, 426-434"
+  ],
+  "seed": null,
+  "git": {
+    "commit": "671dfb7e8529650e99276dc277202b5efc46a202",
+    "dirty": false
+  },
+  "generated": "2026-10-25",
+  "file": "arrays/bush_t3_q3.txt",
+  "sha256": "3653ba78d0bd860555add59dfe93cf5a0eeb4cccf9017c7d574bb6c7ad440933",
+  "dont_cares": 0,
+  "verifiers": {
+    "ours (ca.verify numpy)": {
+      "exit": 0,
+      "summary": "VERIFIED: CA(N=27; t=3, k=4, v=3) - all 4 column sets cover all 27 tuples"
+    },
+    "ca-tools": {
+      "tool": "ca-tools ca_verify.c (WSL)",
+      "exit": 0,
+      "output": [
+        "VERIFIED: CA(N=27; t=3, k=4, v=3) - all 4 column sets fully cover all 27 tuples"
+      ]
+    },
+    "ours (ca_check.c)": {
+      "exit": 0
+    }
+  },
+  "snapshot": {
+    "table_N": 27,
+    "table_row_k": 4,
+    "table_source": "orthogonal array",
+    "status": "reproduced (N and k match a table row)"
+  },
+  "verified": true
+}

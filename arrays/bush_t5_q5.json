@@ -1,0 +1,47 @@
+{
+  "name": "bush_t5_q5",
+  "t": 5,
+  "k": 6,
+  "v": 5,
+  "N": 3125,
+  "construction": "Bush orthogonal array",
+  "params": {
+    "q": 5,
+    "t": 5
+  },
+  "references": [
+    "Bush (1952), Ann. Math. Statist. 23, 426-434"
+  ],
+  "seed": null,
+  "git": {
+    "commit": "671dfb7e8529650e99276dc277202b5efc46a202",
+    "dirty": false
+  },
+  "generated": "2026-10-25",
+  "file": "arrays/bush_t5_q5.txt",
+  "sha256": "8bb7e5f8bd13912317e4bc67656c9cf0000e062bad49144f5faa4cbe4ddf820a",
+  "dont_cares": 0,
+  "verifiers": {
+    "ours (ca.verify numpy)": {
+      "exit": 0,
+      "summary": "VERIFIED: CA(N=3125; t=5, k=6, v=5) - all 6 column sets cover all 3125 tuples"
+    },
+    "ca-tools": {
+      "tool": "ca-tools ca_verify.c (WSL)",
+      "exit": 0,
+      "output": [
+        "VERIFIED: CA(N=3125; t=5, k=6, v=5) - all 6 column sets fully cover all 3125 tuples"
+      ]
+    },
+    "ours (ca_check.c)": {
+      "exit": 0
+    }
+  },
+  "snapshot": {
+    "table_N": 3125,
+    "table_row_k": 6,
+    "table_source": "orthogonal array",
+    "status": "reproduced (N and k match a table row)"
+  },
+  "verified": true
+}

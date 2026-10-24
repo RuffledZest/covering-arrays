@@ -1,0 +1,49 @@
+{
+  "name": "cphf_rms_q7",
+  "t": 3,
+  "k": 57,
+  "v": 7,
+  "N": 685,
+  "construction": "CPHF expansion (RMS as a 2-row CPHF)",
+  "params": {
+    "q": 7,
+    "cphf_rows": 2,
+    "form": "CPHF, N = n(q^t-1)+1"
+  },
+  "references": [
+    "Raaphorst, Moura, Stevens (2014), Des. Codes Cryptogr. 73, 949-968",
+    "Sherwood, Martirosyan, Colbourn (2006), J. Combin. Des. 14, 202-213"
+  ],
+  "seed": null,
+  "git": {
+    "commit": "671dfb7e8529650e99276dc277202b5efc46a202",
+    "dirty": false
+  },
+  "generated": "2026-10-25",
+  "file": "arrays/cphf_rms_q7.txt",
+  "sha256": "50839086f7872fe10a51b133a401503be14b1aeb280a66c6b1edb9ff8860e841",
+  "dont_cares": 0,
+  "verifiers": {
+    "ours (ca.verify numpy)": {
+      "exit": 0,
+      "summary": "VERIFIED: CA(N=685; t=3, k=57, v=7) - all 29260 column sets cover all 343 tuples"
+    },
+    "ca-tools": {
+      "tool": "ca-tools ca_verify.c (WSL)",
+      "exit": 0,
+      "output": [
+        "VERIFIED: CA(N=685; t=3, k=57, v=7) - all 29260 column sets fully cover all 343 tuples"
+      ]
+    },
+    "ours (ca_check.c)": {
+      "exit": 0
+    }
+  },
+  "snapshot": {
+    "table_N": 685,
+    "table_row_k": 57,
+    "table_source": "Raaphorst-Moura-Stevens",
+    "status": "reproduced (N and k match a table row)"
+  },
+  "verified": true
+}
