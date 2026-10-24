@@ -3,11 +3,12 @@
 Writes to docs/phase-1/:
     label_classification.csv   one row per distinct Source label in the slice (for review)
     family_summary.csv         rows held by each method family, per (t, v)
-    targets.csv                ranked entries held by greedy or recursive methods
+    targets.csv                ranked entries held by greedy, recursive or hybrid methods
 
 Ranking (documented in docs/phase-1/targets.md):
-    tier A  greedy or recursive, reference year known and < 2015
-    tier B  greedy or recursive, year >= 2015 or unknown
+    tier A  greedy or recursive, confidence "stated", reference year known and < 2015
+    tier B  every other greedy / recursive / hybrid entry: 2015 or later, year unknown,
+            confidence only "probable" (never enough for tier A on its own), or hybrid
     within a tier: smaller N first (cheaper to attack and to verify), then t, v, k.
 Unclassified labels are never targets; they are listed for review instead.
 
@@ -30,8 +31,14 @@ from ca.sources import FAMILIES, classify  # noqa: E402
 OUT = ROOT / "docs" / "phase-1"
 SLICE_T = (3, 4)
 SLICE_V = (3, 4, 5, 6)
-TARGET_FAMILIES = {"greedy", "recursive"}
+TARGET_FAMILIES = {"greedy", "recursive", "hybrid"}
+TIER_A_FAMILIES = {"greedy", "recursive"}
 CUTOFF_YEAR = 2015
+
+
+def tier(c) -> str:
+    old = c.year is not None and c.year < CUTOFF_YEAR
+    return "A" if c.family in TIER_A_FAMILIES and c.confidence == "stated" and old else "B"
 
 
 def main() -> int:
@@ -57,9 +64,8 @@ def main() -> int:
                 if c.year is not None and c.year < CUTOFF_YEAR:
                     pre[c.family] += 1
                 if c.family in TARGET_FAMILIES:
-                    tier = "A" if c.year is not None and c.year < CUTOFF_YEAR else "B"
                     targets.append({
-                        "tier": tier, "t": t, "v": v, "k": e.k, "N": e.N,
+                        "tier": tier(c), "t": t, "v": v, "k": e.k, "N": e.N,
                         "lower_bound": v**t, "N_over_bound": round(e.N / v**t, 2),
                         "prev_k": prev.k if prev else "", "prev_N": prev.N if prev else "",
                         "family": c.family, "search": c.search, "year": c.year or "",

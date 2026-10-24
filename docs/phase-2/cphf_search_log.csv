@@ -1,0 +1,11 @@
+date,name,t,q,k,n,form,seed,minutes,steps,found,uncovered_end,best_uncovered,target_row
+2026-10-24,scphf_t3_q5_k24,3,5,24,2,SCPHF,0,10.0,2000000,False,5,3,"CAN(3,24,5) <= 245, SCPHF (Sherwood-Martirosyan-Colbourn)"
+2026-10-24,scphf_t3_q5_k24,3,5,24,2,SCPHF,1,10.0,2000000,False,4,2,"CAN(3,24,5) <= 245, SCPHF (Sherwood-Martirosyan-Colbourn)"
+2026-10-24,scphf_t4_q3_k11,4,3,11,2,SCPHF,0,10.0,2000000,False,4,4,"CAN(4,11,3) <= 159, CPHF 3-stage (TJ-IM)"
+2026-10-24,scphf_t4_q3_k11,4,3,11,2,SCPHF,1,10.0,2000000,False,7,3,"CAN(4,11,3) <= 159, CPHF 3-stage (TJ-IM)"
+2026-10-24,scphf_t4_q4_k17,4,4,17,2,SCPHF,0,10.0,895488,False,41,34,"CAN(4,17,4) <= 508, CPHF 3-stage (IM-TJ-AJ-AG)"
+2026-10-25,scphf_t4_q4_k17,4,4,17,2,SCPHF,1,10.0,1116672,False,40,36,"CAN(4,17,4) <= 508, CPHF 3-stage (IM-TJ-AJ-AG)"
+2026-10-25,scphf_t4_q5_k16,4,5,16,2,SCPHF,0,10.0,1654784,False,19,4,"CAN(4,16,5) <= 1245, Restricted CPHF SA (TJ-IM)"
+2026-10-25,scphf_t4_q5_k16,4,5,16,2,SCPHF,1,10.0,1171456,False,8,6,"CAN(4,16,5) <= 1245, Restricted CPHF SA (TJ-IM)"
+2026-10-25,cphf_t4_q5_k20,4,5,20,2,CPHF,0,10.0,936448,False,67,47,"CAN(4,20,5) <= 1249, Restricted CPHF SA (TJ-IM)"
+2026-10-25,cphf_t4_q5_k20,4,5,20,2,CPHF,1,10.0,842752,False,71,51,"CAN(4,20,5) <= 1249, Restricted CPHF SA (TJ-IM)"

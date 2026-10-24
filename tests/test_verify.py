@@ -130,6 +130,14 @@ def test_parse_accepts_commas_and_dont_care_tokens():
     assert a.tolist() == [[0, 1, WILD], [1, WILD, WILD], [WILD, WILD, 0]]
 
 
+def test_out_of_range_symbol_cannot_stand_in_for_a_missing_tuple():
+    # ca-tools' ca_verify.py reports VERIFIED here (docs/upstream-notes/ca-tools.md, item 1)
+    path = ROOT / "docs" / "upstream-notes" / "ca-tools-examples" / "false_verify_0based.txt"
+    with pytest.raises(ArrayFormatError):
+        verify(read_array(path), 2, 2)
+    assert run_cli(path, 2, 2) == 2
+
+
 def test_no_one_based_autoshift():
     # ca-tools would shift 1..v to 0..v-1; we reject the symbol v instead.
     with pytest.raises(ArrayFormatError):

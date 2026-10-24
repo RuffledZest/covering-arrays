@@ -126,5 +126,19 @@ def test_classify_examples():
     assert (c.family, c.year, c.postop) == ("recursive", 2002, "NCK")
     assert classify("Restricted CPHF Ext 10( 0, 9) WCS").family == "cphf"
     assert classify("Power CZ3-19.4-16.1-18.1").family == "recursive"
-    assert classify("Cohen-Colbourn-Ling").family == "unclassified"
+    c = classify("Cohen-Colbourn-Ling")
+    assert (c.family, c.confidence) == ("hybrid", "probable")
     assert classify("something new").family == "unmapped"
+
+
+def test_probable_alone_never_reaches_tier_a():
+    import sys
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from make_targets import tier
+
+    for label in slice_labels():
+        c = classify(label)
+        if c.confidence != "stated":
+            assert tier(c) == "B", label
+    assert tier(classify("Chateauneuf-Kreher doubling")) == "A"
+    assert tier(classify("Density Cyclic (Colbourn)")) == "B"  # probable, 2014

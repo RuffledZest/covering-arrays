@@ -6,7 +6,8 @@ Appendices A-B and Secs. 5-7. A label is split into a base plus trailing modifie
 rows in file order). Labels with no match get family "unmapped", which is different from
 "unclassified" (a label we looked at and could not place with confidence).
 
-Families: algebraic, cphf, recursive, greedy, metaheuristic, transformation, unclassified.
+Families: algebraic, cphf, recursive, greedy, metaheuristic, hybrid (a construction whose
+ingredients come from annealing or another search), transformation, unclassified.
 """
 
 from __future__ import annotations
@@ -18,7 +19,8 @@ from functools import lru_cache
 from pathlib import Path
 
 MAP_PATH = Path(__file__).resolve().parent.parent / "data" / "source_map" / "source_families.csv"
-FAMILIES = ("algebraic", "cphf", "recursive", "greedy", "metaheuristic", "transformation", "unclassified")
+FAMILIES = ("algebraic", "cphf", "recursive", "greedy", "metaheuristic", "hybrid", "transformation",
+            "unclassified")
 _MODIFIER = re.compile(r"\s+(fuse|postop NCK)$")
 
 
