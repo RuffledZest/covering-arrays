@@ -90,3 +90,40 @@ def solve(N: int, t: int, k: int, v: int, budget_s: float, solver_name: str = "c
         for c in range(k):
             a[r, c] = next(sym for sym in range(v) if x(r, c, sym) in model)
     return SatResult("SAT", a, secs, n_vars, len(clauses))
+
+
+def _child(conn, N, t, k, v, deadline, solver_name, symmetry):
+    # Leave the solver's own interrupt a little before the hard kill so a clean UNKNOWN is usually reported.
+    budget = max(0.0, deadline - time.time() - 2.0)
+    r = solve(N, t, k, v, budget, solver_name, symmetry)
+    conn.send((r.status, None if r.array is None else r.array.tolist(), r.seconds, r.n_vars, r.n_clauses))
+    conn.close()
+
+
+def solve_hard(N: int, t: int, k: int, v: int, deadline: float, solver_name: str = "cadical153",
+               symmetry: bool = True) -> SatResult:
+    """Like `solve`, but with a hard wall-clock stop: encoding and solving run in a child process, which is
+    killed at `deadline` (a `time.time()` value) if it has not finished. A kill is reported as UNKNOWN with
+    n_vars = n_clauses = -1. `seconds` is the parent's wall time, so it includes process start and encoding."""
+    import multiprocessing as mp
+
+    t0 = time.perf_counter()
+    if deadline <= time.time():
+        return SatResult("UNKNOWN", None, 0.0, -1, -1)
+    parent, child = mp.Pipe(duplex=False)
+    p = mp.Process(target=_child, args=(child, N, t, k, v, deadline, solver_name, symmetry), daemon=True)
+    p.start()
+    child.close()
+    got = parent.poll(max(0.0, deadline - time.time()))
+    if not got:
+        p.kill()
+        p.join()
+        return SatResult("UNKNOWN", None, time.perf_counter() - t0, -1, -1)
+    try:
+        status, arr, _, n_vars, n_clauses = parent.recv()
+    except EOFError:  # child died without reporting
+        p.join()
+        raise RuntimeError(f"SAT child exited with code {p.exitcode} and no result")
+    p.join()
+    a = None if arr is None else np.array(arr, dtype=np.int64)
+    return SatResult(status, a, time.perf_counter() - t0, n_vars, n_clauses)

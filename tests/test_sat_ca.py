@@ -29,3 +29,25 @@ def test_symmetry_breaking_keeps_solutions():
     with_sym = solve(9, 2, 4, 3, budget_s=60, symmetry=True)
     without = solve(9, 2, 4, 3, budget_s=60, symmetry=False)
     assert with_sym.status == without.status == "SAT"
+
+
+def test_hard_stop_kills_on_time():
+    import time
+
+    from ca.search.sat_ca import solve_hard
+
+    # CA(14; 2, 11, 3) is far beyond 3 seconds; the child must be killed at the deadline, not after.
+    t0 = time.time()
+    r = solve_hard(14, 2, 11, 3, deadline=t0 + 3)
+    assert r.status == "UNKNOWN"
+    assert time.time() - t0 < 6
+
+
+def test_hard_stop_returns_results():
+    import time
+
+    from ca.search.sat_ca import solve_hard
+
+    r = solve_hard(9, 2, 4, 3, deadline=time.time() + 60)
+    assert r.status == "SAT" and verify(r.array, 2, 3).ok
+    assert solve_hard(8, 2, 4, 3, deadline=time.time() + 60).status == "UNSAT"
