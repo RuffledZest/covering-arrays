@@ -32,3 +32,6 @@ date,target,method,params,budget_min,seconds,result,N,k,table_N,note
 2026-10-25,A (novelty),exhaustive cyclic starter B,v=3 t=3 n=21,15,509,none (exhaustive),66,22,66,tests whether Colbourn's k=22 entry is variant B: it is not
 2026-10-25,A (novelty),exhaustive cyclic starter C,v=3 t=3 n=21,40,547,none (exhaustive),63,21,66,variant C cannot give 63 at k=21
 2026-10-25,A (novelty),exhaustive cyclic starter C,v=3 t=3 n=22,40,1880,440 starters,66,22,66,"reproduces Cyclic (Colbourn) CAN(3,22,3)=66; C n=21+22 total 2427 s = 27 s OVER the 40-min budget"
+2026-10-25,B1,"SAT (CaDiCaL 1.5.3 via python-sat), hard stop","N=15 t=2 k=20 v=3, symmetry breaking",10,600.3,UNKNOWN,15,20,15,match; killed at hard deadline
+2026-10-25,B2,"SAT (CaDiCaL 1.5.3 via python-sat), hard stop","N=14 t=2 k=11 v=3, symmetry breaking",20,1199.6,UNKNOWN,14,11,15,improve; killed at hard deadline
+2026-10-25,C1,"SAT (CaDiCaL 1.5.3 via python-sat), hard stop","N=41 t=2 k=6 v=6, symmetry breaking",15,,aborted,41,6,41,"match; stopped by hand partway (owner leaving, laptop lid); no result; rerun from scratch with target C budget reset"
