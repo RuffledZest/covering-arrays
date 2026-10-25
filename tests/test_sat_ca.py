@@ -51,3 +51,17 @@ def test_hard_stop_returns_results():
     r = solve_hard(9, 2, 4, 3, deadline=time.time() + 60)
     assert r.status == "SAT" and verify(r.array, 2, 3).ok
     assert solve_hard(8, 2, 4, 3, deadline=time.time() + 60).status == "UNSAT"
+
+
+def test_runner_groups_and_compiles():
+    import importlib.util
+    from pathlib import Path
+
+    path = Path(__file__).resolve().parent.parent / "scripts" / "run_sat_targets.py"
+    spec = importlib.util.spec_from_file_location("run_sat_targets", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    assert mod.runs_for(["B", "C2"]) == [("B", ["B1", "B2"]), ("C", ["C2"])]
+    # each group's total budget equals the sum of its runs' budgets in the plan
+    for g, total in mod.GROUPS.items():
+        assert total == sum(b[4] for r, b in mod.TARGETS.items() if r[0] == g)

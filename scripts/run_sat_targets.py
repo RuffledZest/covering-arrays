@@ -101,9 +101,7 @@ def main(ids: list[str]) -> int:
                 gate = ROOT / "build" / "gate"
                 gate.mkdir(parents=True, exist_ok=True)
                 out = gate / f"sat_{tid}_CA{N}_{t}_{k}_{v}.txt"
-                out.write_text("
-".join(" ".join(map(str, r)) for r in res.array.tolist()) + "
-", encoding="utf-8")
+                out.write_text("".join(" ".join(map(str, r)) + "\n" for r in res.array.tolist()), encoding="utf-8")
                 print(f"HUMAN GATE: this would beat a table entry. Array written to {out}; stopping.", flush=True)
                 return 2
             if res.status == "SAT" and ok:
