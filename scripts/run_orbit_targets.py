@@ -13,7 +13,7 @@ an instance above INSTANCE_CLAUSES is logged "skipped: too large".
 
 Results:
 - SAT with N == current best: verified, saved to arrays/ with provenance as "matched".
-- SAT with N < current best: HUMAN GATE (CLAUDE.md §12). Every job is killed, the starters and array are
+- SAT with N < current best, or below the published table (e.g. equal to our own candidate): HUMAN GATE (CLAUDE.md §12). Every job is killed, the starters and array are
   written to build/gate/, and the script stops (exit 2) before anything else.
 - UNSAT: no array of this form exists (docs/proofs/orbit-starter.md, normalisation N2 only).
 - UNKNOWN: killed at the deadline.
@@ -67,10 +67,19 @@ def log(row: dict) -> None:
         w.writerow(row)
 
 
-def base_row(tid, F, best_n, nv, nc, cap):
+def table_n(F) -> int | None:
     best = current_best(F.t, F.k, F.v)
-    return {"date": dt.date.today().isoformat(), "target": tid, "form": F.label(), "t": F.t, "v": F.v, "k": F.k,
-            "N": F.N, "best_N": best_n, "best_source": best.source[:60] if best else "",
+    return best.N if best else None
+
+
+def base_row(tid, F, best_n, nv, nc, cap, start=None):
+    best = current_best(F.t, F.k, F.v)
+    source = best.source[:60] if best else ""
+    if best is None or best_n < best.N:
+        source = "own candidate (novelty check incomplete)"
+    when = dt.datetime.fromtimestamp(start or time.time()).isoformat(timespec="seconds")
+    return {"date": when, "target": tid, "form": F.label(), "t": F.t, "v": F.v, "k": F.k,
+            "N": F.N, "best_N": best_n, "best_source": source,
             "kind": "match" if F.N == best_n else "improve", "vars": nv, "clauses": nc, "cap_s": cap}
 
 
@@ -94,7 +103,7 @@ def run_target(tid: str) -> int:
     budget_min, cap = BUDGETS[tid]
     deadline = time.time() + 60 * budget_min
     queue = list(instances(tid))
-    running: list[tuple] = []  # (job, F, best_n, nv, nc)
+    running: list[tuple] = []  # (job, F, best_n, nv, nc, start)
     print(f"== {tid}: {len(queue)} instances, budget {budget_min} min, cap {cap} s, {WORKERS} workers", flush=True)
     stats: dict[str, int] = {}
 
@@ -113,19 +122,20 @@ def run_target(tid: str) -> int:
             if running and sum(r[4] for r in running) + nc > MEM_CLAUSES:
                 break
             queue.pop(0)
-            job = hardstop.start(_solve_kw, (F, {"solver_name": SOLVER}), min(time.time() + cap, deadline))
-            running.append((job, F, best_n, nv, nc))
+            start = time.time()
+            job = hardstop.start(_solve_kw, (F, {"solver_name": SOLVER}), min(start + cap, deadline))
+            running.append((job, F, best_n, nv, nc, start))
         if time.time() >= deadline and queue:
             for F, best_n, nv, nc in queue:
                 finish(base_row(tid, F, best_n, nv, nc, cap), "not run: target budget used", 0)
             queue = []
         for item in list(running):
-            job, F, best_n, nv, nc = item
+            job, F, best_n, nv, nc, start = item
             out = job.poll()
             if out is None:
                 continue
             running.remove(item)
-            row = base_row(tid, F, best_n, nv, nc, cap)
+            row = base_row(tid, F, best_n, nv, nc, cap, start)
             st, val = out
             if st == "killed":
                 finish(row, "UNKNOWN", job.seconds, "killed at deadline")
@@ -144,11 +154,12 @@ def run_target(tid: str) -> int:
             print(f"   SAT {F.label()} k={F.k} N={F.N} best={best_n} verify={ok}", flush=True)
             if not ok:
                 continue
-            if F.N < best_n:
+            # below the published table (even if it only matches an own candidate): human gate, never "matched"
+            if F.N < best_n or (table_n(F) is not None and F.N < table_n(F)):
                 for other in running:
                     other[0].kill()
-                for oj, oF, ob, onv, onc in running:
-                    finish(base_row(tid, oF, ob, onv, onc, cap), "UNKNOWN: killed at gate", oj.seconds)
+                for oj, oF, ob, onv, onc, ost in running:
+                    finish(base_row(tid, oF, ob, onv, onc, cap, ost), "UNKNOWN: killed at gate", oj.seconds)
                 for qF, qb, qnv, qnc in queue:
                     finish(base_row(tid, qF, qb, qnv, qnc, cap), "not run: stopped at gate", 0)
                 gate(F, starters[0], a, best_n)

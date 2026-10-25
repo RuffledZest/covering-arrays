@@ -109,14 +109,19 @@ def test_sat_counts_match_c_kernel(n, f, c):
     assert all(verify(build(F, x), 3, 3).ok for x in found)
 
 
-@pytest.mark.parametrize("F", [Form(2, 3, 5, o=4, f=0, const=False), Form(2, 3, 4, o=5, f=0, const=True),
-                               Form(3, 3, 7, o=2, s=2, const=True), Form(3, 4, 16, const=False)])
-def test_sat_answers_are_verified(F):
+@pytest.mark.parametrize("F,expected", [
+    (Form(2, 3, 5, o=4, f=0, const=False), "UNSAT"),
+    (Form(2, 3, 4, o=5, f=0, const=True), "UNSAT"),
+    (Form(3, 3, 7, o=2, s=2, const=True), "SAT"),                    # Phase 5a T1: CA(45; 3, 14, 3)
+    (Form(2, 3, 6, o=2, s=2, develop=False, const=True), "SAT"),     # Phase 5a T3: CA(15; 2, 12, 3)
+    (Form(2, 3, 14, develop=False, const=False), "UNSAT"),           # Phase 5a T3: N = 14, k = 14
+])
+def test_sat_answers_are_verified(F, expected):
+    # statuses pinned from the Phase 5a runs (and the Glucose 4 cross-check for the UNSAT ones)
     st, found, _, _ = solve_form(F)
+    assert st == expected
     if st == "SAT":
         assert verify(build(F, found[0]), F.t, F.v).ok
-    else:
-        assert st == "UNSAT"
 
 
 def test_solve_form_hard_stops():

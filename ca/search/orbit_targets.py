@@ -8,7 +8,6 @@ from ca.constructions.orbit_starter import Form
 from ca.records import current_best
 from ca.search.orbit_sat import encoding_size
 
-MAX_CLAUSES = 3_000_000  # memory guard: larger encodings are listed as skipped, not run
 # Our own saved candidates below both tables (not in either). A form only counts as an improvement if it beats
 # these too; N = 63 at k = 21 is a match of our own candidate (arrays/cyclic_starter_B_n20).
 OWN_CANDIDATES = {(3, 21, 3): 63}
