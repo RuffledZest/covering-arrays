@@ -33,7 +33,9 @@ Z₂ × Z₃ ≅ Z₆, so for v = 6 "Z₆ or Z₂ × Z₃" is one choice, not tw
 `ca/search/orbit_targets.py` lists, for each target, every form in its parameter box whose **N is at most the
 current best for its k**. The current best is the better of the Nov 2024 snapshot and Smolen's table at commit
 62f5015, fetched 2026-10-25 (`data/snapshot/SMOLEN_SOURCE.json`; DISPUTED and FAILED rows excluded). So every
-SAT answer is a **match** (N = best) or an **improvement** (N < best). Instances are ordered closest to the
+SAT answer is a **match** (N = best) or an **improvement** (N < best). Our own candidate CA(63; 3, 21, 3)
+counts as the best at k = 21 (`OWN_CANDIDATES`), so N = 63 there is a match of our candidate, and only N < 63
+would stop the run. Instances are ordered closest to the
 table first (largest N / best), then by encoding size.
 
 | target | what | box | instances (improve / too large) |

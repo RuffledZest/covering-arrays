@@ -9,6 +9,16 @@ from ca.records import current_best
 from ca.search.orbit_sat import encoding_size
 
 MAX_CLAUSES = 3_000_000  # memory guard: larger encodings are listed as skipped, not run
+# Our own saved candidates below both tables (not in either). A form only counts as an improvement if it beats
+# these too; N = 63 at k = 21 is a match of our own candidate (arrays/cyclic_starter_B_n20).
+OWN_CANDIDATES = {(3, 21, 3): 63}
+
+
+def best_n(t: int, k: int, v: int) -> int | None:
+    best = current_best(t, k, v)
+    own = OWN_CANDIDATES.get((t, k, v))
+    vals = [x for x in (best.N if best else None, own) if x is not None]
+    return min(vals) if vals else None
 
 
 def forms(t, v, s_set, o_set, f_set, c_set, develop_set, k_range, n_min=2):
@@ -22,10 +32,10 @@ def forms(t, v, s_set, o_set, f_set, c_set, develop_set, k_range, n_min=2):
                             F = Form(t, v, n, o, f, s, dev, c)
                             if F.k < max(t + 1, min(k_range)) or F.k > max(k_range) or F.N < v ** t:
                                 continue
-                            best = current_best(t, F.k, v)
-                            if best is None or F.N > best.N:
+                            best = best_n(t, F.k, v)
+                            if best is None or F.N > best:
                                 continue
-                            out.append((F, best.N))
+                            out.append((F, best))
     return out
 
 
