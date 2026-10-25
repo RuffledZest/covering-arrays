@@ -38,10 +38,11 @@ from ca.provenance import array_text, save  # noqa: E402
 from ca.records import current_best  # noqa: E402
 from ca.search import hardstop  # noqa: E402
 from ca.search.orbit_sat import _solve_kw  # noqa: E402
-from ca.search.orbit_targets import instances  # noqa: E402
+from ca.search.orbit_targets import RERUNS, instances  # noqa: E402
 from ca.verify import verify  # noqa: E402
 
 RUNS = ROOT / "docs" / "phase-5a" / "runs.csv"
+RUNS_5B = ROOT / "docs" / "phase-5b" / "runs.csv"
 FIELDS = ["date", "target", "form", "t", "v", "k", "N", "best_N", "best_source", "kind", "vars", "clauses",
           "cap_s", "seconds", "result", "note"]
 WORKERS = 3
@@ -53,14 +54,16 @@ BUDGETS = {
     "T2-v4-s1": (15, 180), "T2-v5-s1": (15, 180), "T2-v6-s1": (15, 300),
     "T2-v4-s2": (20, 180), "T2-v5-s2": (20, 180), "T2-v6-s2": (20, 300),
     "T3": (20, 60),
+    "R1": (60, 120),  # Phase 5b rerun of T1 / T1b "not run" forms, smallest first (docs/phase-5b/plan.md)
 }
 SOLVER = "cadical153"
 
 
 def log(row: dict) -> None:
-    RUNS.parent.mkdir(parents=True, exist_ok=True)
-    new = not RUNS.exists()
-    with open(RUNS, "a", newline="", encoding="utf-8") as fh:
+    runs = RUNS_5B if row["target"] in RERUNS else RUNS
+    runs.parent.mkdir(parents=True, exist_ok=True)
+    new = not runs.exists()
+    with open(runs, "a", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=FIELDS, lineterminator="\n")
         if new:
             w.writeheader()
@@ -76,7 +79,7 @@ def base_row(tid, F, best_n, nv, nc, cap, start=None):
     best = current_best(F.t, F.k, F.v)
     source = best.source[:60] if best else ""
     if best is None or best_n < best.N:
-        source = "own candidate (novelty check incomplete)"
+        source = "own candidate CA(63; 3, 21, 3)"
     when = dt.datetime.fromtimestamp(start or time.time()).isoformat(timespec="seconds")
     return {"date": when, "target": tid, "form": F.label(), "t": F.t, "v": F.v, "k": F.k,
             "N": F.N, "best_N": best_n, "best_source": source,

@@ -73,7 +73,23 @@ TARGETS = {
 }
 
 
+# Reruns (docs/phase-5b/plan.md): forms of earlier targets that a run logged "not run", smallest encoding first.
+RERUNS = {"R1": ("T1", "T1b")}
+
+
+def not_run_rows(tids, runs_csv):
+    import csv
+    with open(runs_csv, encoding="utf-8") as fh:
+        skipped = {(r["target"], r["form"]) for r in csv.DictReader(fh) if r["result"].startswith("not run")}
+    rows = [r for tid in tids for r in instances(tid) if (tid, r[0].label()) in skipped]
+    rows.sort(key=lambda r: (r[3], r[0].label()))
+    return rows
+
+
 def instances(tid):
+    if tid in RERUNS:
+        from pathlib import Path
+        return not_run_rows(RERUNS[tid], Path(__file__).resolve().parents[2] / "docs" / "phase-5a" / "runs.csv")
     rows = ordered(forms(**TARGETS[tid]))
     if tid == "T3":  # only the 14- and 15-row ingredient sizes
         rows = [r for r in rows if r[0].N in (14, 15)]

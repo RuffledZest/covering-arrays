@@ -47,6 +47,7 @@
     "table_source": "Cyclic (Colbourn)",
     "status": "BELOW TABLE - run novelty checks before any claim"
   },
-  "claim_status": "candidate improvement, novelty check incomplete (snapshot and Smolen 55fd905: 66). Not submitted; nothing outbound. See docs/results/CA63_3_21_3.md",
-  "verified": true
+  "claim_status": "candidate improvement; novelty check complete as far as public sources allow, with caveats (2026-10-25; snapshot, Smolen 55fd905, 62f5015, c63621d: 66). Not submitted; nothing outbound. See docs/results/CA63_3_21_3.md",
+  "verified": true,
+  "claim_status_updated": "2026-10-25: was 'novelty check incomplete'; Torres-Jimenez site reviewed by the owner via the Wayback Machine (no t = 3 / v = 3 arrays archived)"
 }

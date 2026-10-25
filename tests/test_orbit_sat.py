@@ -135,11 +135,29 @@ def test_runner_budgets_cover_every_target():
     import importlib.util
     from pathlib import Path
 
-    from ca.search.orbit_targets import TARGETS
+    from ca.search.orbit_targets import RERUNS, TARGETS
 
     path = Path(__file__).resolve().parent.parent / "scripts" / "run_orbit_targets.py"
     spec = importlib.util.spec_from_file_location("run_orbit_targets", path)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
-    assert set(mod.BUDGETS) == set(TARGETS)
-    assert sum(b for b, _ in mod.BUDGETS.values()) == 190  # docs/phase-5a/plan.md total
+    assert set(mod.BUDGETS) == set(TARGETS) | set(RERUNS)
+    assert sum(mod.BUDGETS[t][0] for t in TARGETS) == 190  # docs/phase-5a/plan.md total
+    assert mod.BUDGETS["R1"] == (60, 120)  # docs/phase-5b/plan.md
+
+
+def test_rerun_r1_is_exactly_the_not_run_forms_smallest_first():
+    import csv
+    from pathlib import Path
+
+    from ca.search.orbit_targets import instances
+
+    runs = Path(__file__).resolve().parent.parent / "docs" / "phase-5a" / "runs.csv"
+    with open(runs, encoding="utf-8") as fh:
+        want = {(r["target"], r["form"]) for r in csv.DictReader(fh)
+                if r["target"] in ("T1", "T1b") and r["result"].startswith("not run")}
+    rows = instances("R1")
+    assert len(rows) == len(want) == 207
+    assert {r[0].label() for r in rows} == {f for _, f in want}
+    sizes = [r[3] for r in rows]
+    assert sizes == sorted(sizes)

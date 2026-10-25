@@ -2,8 +2,8 @@
 
 - CA(45; 3, 14, 3) and CA(51; 3, 16, 3): same sizes as the table's "Cover starter" rows.
 - CA(66; 3, 22, 3) (variant C): same size as the table's "Cyclic (Colbourn)" row.
-- CA(63; 3, 21, 3): CANDIDATE IMPROVEMENT (table and Smolen: 66), novelty check incomplete. Owner's
-  instruction 2026-10-25: save with that status, nothing outbound.
+- CA(63; 3, 21, 3): CANDIDATE IMPROVEMENT (table and Smolen: 66). Novelty check complete as far as public
+  sources allow (owner's Wayback review of Torres-Jimenez's site, 2026-10-25). Nothing outbound.
 
 Starters come from the exhaustive search (scripts/search_cyclic_starters.py, docs/phase-4/runs.csv). For
 A n14, A n16 and B n20 it is the first starter in enumeration order (as in runs.csv; n14 and n16 also by
@@ -29,7 +29,7 @@ ARRAYS = [
     ("cyclic_starter_A_n16", "0121101110200100", "A", None),
     ("cyclic_starter_C_n22", "0112010211012210100000", "C", None),  # reproduces "Cyclic (Colbourn)" 66
     ("cyclic_starter_B_n20", "01210221211222201110", "B",
-     "candidate improvement, novelty check incomplete (snapshot and Smolen 55fd905: 66). Not submitted; "
+     "candidate improvement; novelty check complete as far as public sources allow, with caveats (2026-10-25; snapshot, Smolen 55fd905, 62f5015, c63621d: 66). Not submitted; "
      "nothing outbound. See docs/results/CA63_3_21_3.md"),
 ]
 
