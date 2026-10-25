@@ -55,3 +55,17 @@ a ≠ 0.
 
 Symmetries used to cut the search (each maps a valid starter to a valid one): rotation of x, adding a
 constant to x, negating x (the symbol permutation 1 ↔ 2), and reversing x (reflection j ↦ −j).
+
+
+## Amendments (added after the runs; the text above is unchanged as written before them)
+
+*2026-10-25, Phase 4 review gate.*
+- **Target A range.** The table says k = 10 … 20, but the runs went n = 6 … 20 for both variants, so
+  variant B reached k = 21 (the CA(63; 3, 21, 3) candidate). The plan should have said n ≤ 20.
+- **Novelty runs added after the candidate** (owner informed at the human gate): variant B at n = 21
+  (15 min), to test whether "Cyclic (Colbourn)" CAN(3, 22, 3) ≤ 66 is variant B; then variant C at n = 21 and 22
+  (40 min), to test whether it is variant C. The C runs took 2427 s, **27 s over** their 40 minutes.
+- **Symmetries.** "Adding a constant" is a symmetry for variants A and C only, **not for B**. For B, x₀ = 0
+  is WLOG by rotation (`docs/proofs/cyclic-starter.md`). No result changes, since the search used only
+  x₀ = 0.
+- **Targets B–D.** Budgets are now hard stops per run and per target (`scripts/run_sat_targets.py`).

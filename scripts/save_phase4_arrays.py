@@ -1,11 +1,14 @@
 """Phase 4: save cyclic-starter arrays with provenance.
 
-- CA(45; 3, 14, 3) and CA(51; 3, 16, 3): reproductions of the table's "Cover starter" rows.
+- CA(45; 3, 14, 3) and CA(51; 3, 16, 3): same sizes as the table's "Cover starter" rows.
+- CA(66; 3, 22, 3) (variant C): same size as the table's "Cyclic (Colbourn)" row.
 - CA(63; 3, 21, 3): CANDIDATE IMPROVEMENT (table and Smolen: 66), novelty check incomplete. Owner's
   instruction 2026-10-25: save with that status, nothing outbound.
 
-Starters come from the exhaustive search (scripts/search_cyclic_starters.py, docs/phase-4/runs.csv); the
-first starter in enumeration order is used. Usage: python scripts/save_phase4_arrays.py
+Starters come from the exhaustive search (scripts/search_cyclic_starters.py, docs/phase-4/runs.csv). For
+A n14, A n16 and B n20 it is the first starter in enumeration order (as in runs.csv; n14 and n16 also by
+tests/test_cyclic_starter.py). The runs.csv row for C n22 does not record a starter. The one used is a valid
+starter printed by that run (verified), but whether it was the first one printed was not recorded. Usage: python scripts/save_phase4_arrays.py
 """
 
 from __future__ import annotations

@@ -6,7 +6,15 @@ import pytest
 
 pytest.importorskip("pysat")
 
-from ca.search.sat_ca import solve  # noqa: E402
+import time  # noqa: E402
+
+from ca.search.sat_ca import solve_hard  # noqa: E402
+
+
+def solve(N, t, k, v, budget_s, symmetry=True):
+    # solve()'s own budget is not enforced by cadical153 (see ca/search/sat_ca.py); use the hard stop so a
+    # regression fails the test instead of hanging it
+    return solve_hard(N, t, k, v, deadline=time.time() + budget_s, symmetry=symmetry)
 from ca.verify import verify  # noqa: E402
 
 
@@ -85,3 +93,6 @@ def test_orphaned_child_exits_by_itself():
         p.kill()
     assert not alive
     assert time.time() - deadline < sat_ca.WATCHDOG_GRACE_S + 10
+    # it was killed (TerminateProcess code 9 on Windows, SIGKILL on POSIX), not finished with a result
+    assert p.exitcode in (9, -9)
+    assert not parent.poll(0)

@@ -14,6 +14,10 @@ x_{c−i} + s in column c ∈ Z_n.
 - **Variant B:** A with an extra column ∞, whose entry is s in row (i, s) and u in constant row u
   (that is, x_∞ = 0). N = v n + v, k = n + 1.
 
+*x_∞ = 0 is no restriction.* The general form has entry x_∞ + s in column ∞. Relabelling s ↦ s − x_∞ in the
+rows (i, s) turns it into the form above with starter x − x_∞ (subtract x_∞ from every entry). This only
+permutes rows. So "no variant-B starter exists" means no array of the general one-starter-plus-∞ form exists.
+
 ## Lemma 1 (rotation invariance)
 
 The map c ↦ c + 1 on the columns Z_n (fixing ∞) sends the row set to itself.
@@ -23,7 +27,9 @@ which is row (i − 1, s). Column ∞ holds s in both. Constant rows are unchang
 
 So a column set {c_1 < c_2 < c_3} ⊂ Z_n is covered iff {0, a, b} is, with a = c_2 − c_1 and b = c_3 − c_1,
 0 < a < b < n. A set {c_1, c_2, ∞} is covered iff {0, a, ∞} is, with a = c_2 − c_1 ∈ {1, …, n − 1}.
-Rotating by −c_2 instead gives {0, n − a, ∞}, so every a ≠ 0 must be considered, not only a < n/2.
+Rotating by −c_2 instead gives {0, n − a, ∞}, the same column set. So a ≤ n/2 would suffice. The search checks
+every a, which is redundant but harmless. (Consistently, E(a) ⊇ Z_v² \ {(0, 0)} iff E(n − a) does, via the
+bijection (d, y) ↦ (−d, y + d), which fixes (0, 0).)
 
 ## Theorem
 
@@ -58,12 +64,10 @@ coordinate is a bijection of Z_v² that fixes (0, 0), so it is the same conditio
 Each map below sends a starter satisfying the condition to another one, so the search may fix x_0 = 0 and
 skip equivalent starters:
 - **rotation** x_j ↦ x_{j+1}: the same row set (Lemma 1);
-- **adding a constant** x_j ↦ x_j + c: all differences are unchanged. In variant B the ∞ column absorbs it,
-  since rows (i, s) become rows (i, s + c) in the Z_n columns, while the ∞ column of row (i, s) is still s;
-  E(a) shifts its second coordinate by c, which is *not* harmless by itself. **Check:** the search fixes
-  x_0 = 0 only. With rotation, x_0 = 0 can always be reached in variant B as long as 0 occurs in x, which
-  it must (E(a) has to contain pairs (d, 0) with d ≠ 0). So x_0 = 0 is a valid normalisation for B through
-  rotation alone, without the constant shift.
+- **adding a constant** x_j ↦ x_j + c (variants A and C only): all differences are unchanged, so D(a, b)
+  is unchanged. In variant B it is **not** a symmetry, because E(a) uses x_j itself: its second coordinates
+  shift by c. **For B, x_0 = 0 is reached by rotation instead.** A valid B starter must contain a 0, since
+  E(a) has to contain a pair (d, 0) with d ≠ 0; rotate that 0 to position 0.
 - **negation** x ↦ −x: D and E are negated, and −(Z_v² \ {(0, 0)}) is the same set;
 - **reversal** x_j ↦ x_{−j}: D(a, b) for the reversed starter is D(a, b) of the original read at the
   reflected columns (j ↦ −j sends {0, a, b} to {0, −a, −b}, again a valid set of differences), and E(a)

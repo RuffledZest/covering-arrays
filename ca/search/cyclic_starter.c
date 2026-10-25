@@ -13,7 +13,7 @@
  * a constant; for B (where adding a constant is not a symmetry) it is WLOG by rotation, since a valid B starter
  * must contain a 0. Proof: docs/proofs/cyclic-starter.md.
  *
- * Usage: cyclic_starter VARIANT n [max_print]    VARIANT is A or B
+ * Usage: cyclic_starter VARIANT n [max_print]    VARIANT is A, B or C
  * Prints "found <x>" per solution (up to max_print), then "count <c> checked <m>".
  */
 #include <stdio.h>
@@ -48,7 +48,7 @@ static int inf_ok(int a) {
 }
 
 int main(int argc, char **argv) {
-    if (argc < 3) { fprintf(stderr, "usage: %s A|B n [max_print]\n", argv[0]); return 2; }
+    if (argc < 3) { fprintf(stderr, "usage: %s A|B|C n [max_print]\n", argv[0]); return 2; }
     int variant_b = argv[1][0] == 'B';
     if (argv[1][0] == 'C') FULL = 0x1FFu;
     n = atoi(argv[2]);

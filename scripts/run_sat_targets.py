@@ -9,8 +9,11 @@ are saved to arrays/ with provenance.
 Budgets are HARD wall-clock stops (`solve_hard`: the run is a child process, killed at its deadline). Each
 run's deadline is min(run start + its own budget, group start + the group's total budget), where a group is
 a plan target (B, C, D, E). Time spent encoding and starting processes counts. A run whose group budget is
-already used up is logged as "not run". Budget overruns are therefore impossible by construction, up to the
-time to kill a process.
+already used up is logged as "not run". Within one invocation a run or group cannot overrun its budget, up to
+the time to kill a process. Across invocations nothing is enforced: each call starts its groups' budgets
+afresh, so a rerun after a manual stop must account for the time already used (runs.csv records it).
+Each solver child also starts a watchdog process that kills it 5 s after its deadline, so stopping the runner
+by hand cannot leave a solver running.
 
 Usage: python scripts/run_sat_targets.py [group or run ids...]   (default: B C D)
 """

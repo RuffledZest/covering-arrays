@@ -64,3 +64,49 @@ def test_condition_matches_verifier_random_v3(n):
 def test_saved_candidate_satisfies_condition():
     assert condition([int(c) for c in "01210221211222201110"], 3, "B")
     assert not condition([int(c) for c in "01210221211222201110"], 3, "C")
+
+
+def _count_all(n: int, variant: str) -> tuple[int, str | None]:
+    """Count starters with x_0 = 0 satisfying `condition`, vectorised; also the first in the kernel's order
+    (x_1 is the least significant base-3 digit of the enumeration index)."""
+    idx = np.arange(3 ** (n - 1), dtype=np.int64)
+    X = np.zeros((idx.size, n), dtype=np.int8)
+    r = idx.copy()
+    for i in range(1, n):
+        X[:, i] = r % 3
+        r //= 3
+    full = 0x1FF if variant == "C" else 0x1FE
+    keep = np.arange(idx.size)
+
+    def ok(d1, d2):
+        codes = (3 * d1 + d2).astype(np.int64)
+        return (np.bitwise_or.reduce(np.left_shift(1, codes), axis=1) & full) == full
+
+    if variant == "B":
+        for a in range(1, n):
+            Y = X[keep]
+            keep = keep[ok((np.roll(Y, -a, axis=1) - Y) % 3, (-Y) % 3)]
+    for a in range(1, n):
+        for b in range(a + 1, n):
+            Y = X[keep]
+            keep = keep[ok((np.roll(Y, -a, axis=1) - Y) % 3, (np.roll(Y, -b, axis=1) - Y) % 3)]
+    first = "".join(map(str, X[keep[0]])) if keep.size else None
+    return int(keep.size), first
+
+
+@pytest.mark.parametrize("variant", ["A", "B", "C"])
+@pytest.mark.parametrize("n", [12, 13, 14, 16])
+def test_c_kernel_matches_python(n, variant):
+    from ca.search import cyclic_kernel
+
+    if cyclic_kernel.find() is None:
+        pytest.skip("cyclic_starter kernel not built (python scripts/build_c.py)")
+    count, starters = cyclic_kernel.run(variant, n, 1000)
+    py_count, py_first = _count_all(n, variant)
+    assert count == py_count
+    assert (starters[0] if starters else None) == py_first
+    for s in starters:
+        x = [int(c) for c in s]
+        assert condition(x, 3, variant) and verify(cyclic_starter_array(x, 3, variant), 3, 3).ok
+    if (n, variant) in {(14, "A"), (16, "A")}:  # the runs.csv counts behind the saved reproductions
+        assert count == {14: 28, 16: 64}[n]

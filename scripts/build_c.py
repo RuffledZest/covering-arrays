@@ -6,6 +6,7 @@ inside WSL. Outputs go to build/:
     build/ca_check(.exe)        ours, native
     build/ca_check-wsl          ours, Linux binary run through `wsl` (Windows fallback)
     build/ca_verify-catools*    ca-tools' verifier, same naming
+    build/cyclic_starter*       Phase 4 exhaustive cyclic-starter kernel, same naming
 
 If nothing is found the pure-Python verifier still works; tests for the C path are skipped.
 """
@@ -22,6 +23,7 @@ BUILD = ROOT / "build"
 SOURCES = {
     "ca_check": (ROOT / "ca" / "verify" / "ca_check.c", []),
     "ca_verify-catools": (ROOT / "third_party" / "ca-tools" / "ca_verify.c", ["-pthread"]),
+    "cyclic_starter": (ROOT / "ca" / "search" / "cyclic_starter.c", []),
 }
 
 
