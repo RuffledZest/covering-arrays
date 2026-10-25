@@ -6,10 +6,12 @@
  * Variant C (columns Z_n, k = n):          as A but WITHOUT the constant rows, N = 3n = 3k; the pairs must
  *                                          then cover all of Z_3^2, including (0,0).
  *
- * Strength 3 holds iff (docs/phase-4/plan.md, proof in the Phase 4 report):
+ * Strength 3 holds iff (docs/phase-4/plan.md, proof in docs/proofs/cyclic-starter.md):
  *   for all 0 < a < b < n: { (x[j+a]-x[j], x[j+b]-x[j]) : j in Z_n } contains Z_3^2 \ {(0,0)};
  *   variant B also: for all 0 < a < n: { (x[j+a]-x[j], -x[j]) : j } contains Z_3^2 \ {(0,0)}.
- * The constant rows supply (u,u,u). Starters are enumerated with x[0] = 0 (adding a constant is a symmetry).
+ * The constant rows supply (u,u,u). Starters are enumerated with x[0] = 0. For A and C this is WLOG by adding
+ * a constant; for B (where adding a constant is not a symmetry) it is WLOG by rotation, since a valid B starter
+ * must contain a 0. Proof: docs/proofs/cyclic-starter.md.
  *
  * Usage: cyclic_starter VARIANT n [max_print]    VARIANT is A or B
  * Prints "found <x>" per solution (up to max_print), then "count <c> checked <m>".
