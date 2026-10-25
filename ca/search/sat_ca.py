@@ -13,6 +13,9 @@ Symmetry breaking (sound: every CA can be brought into this form):
 A result is SAT (with an array, which callers must still check with the CA verifiers), UNSAT (no CA of
 this size exists: a proof, provided the encoding and symmetry breaking are sound), or UNKNOWN when the time
 budget ran out.
+
+Budgets: `solve`'s `budget_s` relies on the solver's interrupt, which cadical153 did not honour in our runs
+(a 5 s budget on CA(14; 2, 11, 3) was still running after 120 s). Use `solve_hard` whenever the budget matters.
 """
 
 from __future__ import annotations
@@ -92,12 +95,31 @@ def solve(N: int, t: int, k: int, v: int, budget_s: float, solver_name: str = "c
     return SatResult("SAT", a, secs, n_vars, len(clauses))
 
 
+WATCHDOG_GRACE_S = 5.0
+
+
 def _child(conn, N, t, k, v, deadline, solver_name, symmetry):
-    # Leave the solver's own interrupt a little before the hard kill so a clean UNKNOWN is usually reported.
-    budget = max(0.0, deadline - time.time() - 2.0)
-    r = solve(N, t, k, v, budget, solver_name, symmetry)
-    conn.send((r.status, None if r.array is None else r.array.tolist(), r.seconds, r.n_vars, r.n_clauses))
-    conn.close()
+    import os
+    import subprocess
+    import sys
+
+    # The parent kills this process at the deadline. If the parent is itself killed first (stopping the runner
+    # by hand), nothing else would. (Seen 2026-10-25: an orphaned child kept solving after its runner was
+    # stopped.) A watchdog *thread* does not work: the solver holds the GIL while solving, so no Python thread
+    # in this process runs until it returns. That is presumably also why the solver's own interrupt below
+    # (a Timer thread) never fired. So the watchdog is a separate process that kills this one shortly after the
+    # deadline; it is killed in turn when the solve returns normally.
+    wait = max(0.0, deadline - time.time()) + WATCHDOG_GRACE_S
+    dog = subprocess.Popen([sys.executable, "-I", "-c",
+                            f"import os, time; time.sleep({wait:.1f}); os.kill({os.getpid()}, 9)"],
+                           stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    try:
+        budget = max(0.0, deadline - time.time() - 2.0)
+        r = solve(N, t, k, v, budget, solver_name, symmetry)
+        conn.send((r.status, None if r.array is None else r.array.tolist(), r.seconds, r.n_vars, r.n_clauses))
+        conn.close()
+    finally:
+        dog.kill()
 
 
 def solve_hard(N: int, t: int, k: int, v: int, deadline: float, solver_name: str = "cadical153",

@@ -34,4 +34,8 @@ date,target,method,params,budget_min,seconds,result,N,k,table_N,note
 2026-10-25,A (novelty),exhaustive cyclic starter C,v=3 t=3 n=22,40,1880,440 starters,66,22,66,"reproduces Cyclic (Colbourn) CAN(3,22,3)=66; C n=21+22 total 2427 s = 27 s OVER the 40-min budget"
 2026-10-25,B1,"SAT (CaDiCaL 1.5.3 via python-sat), hard stop","N=15 t=2 k=20 v=3, symmetry breaking",10,600.3,UNKNOWN,15,20,15,match; killed at hard deadline
 2026-10-25,B2,"SAT (CaDiCaL 1.5.3 via python-sat), hard stop","N=14 t=2 k=11 v=3, symmetry breaking",20,1199.6,UNKNOWN,14,11,15,improve; killed at hard deadline
-2026-10-25,C1,"SAT (CaDiCaL 1.5.3 via python-sat), hard stop","N=41 t=2 k=6 v=6, symmetry breaking",15,,aborted,41,6,41,"match; stopped by hand partway (owner leaving, laptop lid); no result; rerun from scratch with target C budget reset"
+2026-10-25,C1,"SAT (CaDiCaL 1.5.3 via python-sat), hard stop","N=41 t=2 k=6 v=6, symmetry breaking",15,,aborted,41,6,41,"match; runner stopped by hand partway (owner leaving, laptop lid). CORRECTION: only the runner was killed; its solver child was orphaned and kept running (about 685 s CPU) until found and killed at the start of the rerun. Its result was never read. Rerun from scratch below with target C budget reset; watchdog added since"
+2026-10-25,C1,"SAT (CaDiCaL 1.5.3 via python-sat), hard stop","N=41 t=2 k=6 v=6, symmetry breaking",15,900.0,UNKNOWN,41,6,41,match; killed at hard deadline
+2026-10-25,C2,"SAT (CaDiCaL 1.5.3 via python-sat), hard stop","N=40 t=2 k=6 v=6, symmetry breaking",20,1200.0,UNKNOWN,40,6,41,improve; killed at hard deadline
+2026-10-25,D1,"SAT (CaDiCaL 1.5.3 via python-sat), hard stop","N=48 t=2 k=10 v=6, symmetry breaking",15,900.0,UNKNOWN,48,10,48,match; killed at hard deadline
+2026-10-25,D2,"SAT (CaDiCaL 1.5.3 via python-sat), hard stop","N=47 t=2 k=10 v=6, symmetry breaking",20,1200.0,UNKNOWN,47,10,48,improve; killed at hard deadline

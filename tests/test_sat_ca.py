@@ -65,3 +65,23 @@ def test_runner_groups_and_compiles():
     # each group's total budget equals the sum of its runs' budgets in the plan
     for g, total in mod.GROUPS.items():
         assert total == sum(b[4] for r, b in mod.TARGETS.items() if r[0] == g)
+
+
+def test_orphaned_child_exits_by_itself():
+    # Simulates the runner being killed: start the child directly and never kill it. The watchdog must end it
+    # within the grace period after the deadline, even though the instance is far from solved.
+    import multiprocessing as mp
+    import time
+
+    from ca.search import sat_ca
+
+    parent, child = mp.Pipe(duplex=False)
+    deadline = time.time() + 2
+    p = mp.Process(target=sat_ca._child, args=(child, 14, 2, 11, 3, deadline, "cadical153", True))
+    p.start()
+    p.join(timeout=2 + sat_ca.WATCHDOG_GRACE_S + 10)
+    alive = p.is_alive()
+    if alive:
+        p.kill()
+    assert not alive
+    assert time.time() - deadline < sat_ca.WATCHDOG_GRACE_S + 10
