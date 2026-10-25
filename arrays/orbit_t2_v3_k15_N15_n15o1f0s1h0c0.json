@@ -1,0 +1,78 @@
+{
+  "name": "orbit_t2_v3_k15_N15_n15o1f0s1h0c0",
+  "t": 2,
+  "k": 15,
+  "v": 3,
+  "N": 15,
+  "construction": "orbit-starter cyclic array (Phase 5a)",
+  "params": {
+    "form": {
+      "t": 2,
+      "v": 3,
+      "n": 15,
+      "o": 1,
+      "f": 0,
+      "s": 1,
+      "develop": false,
+      "const": false
+    },
+    "starters": [
+      [
+        1,
+        2,
+        2,
+        1,
+        1,
+        0,
+        2,
+        0,
+        2,
+        2,
+        0,
+        0,
+        1,
+        0,
+        1
+      ]
+    ],
+    "solver": "cadical153"
+  },
+  "references": [
+    "docs/proofs/orbit-starter.md; Phase 5a SAT search (ca/search/orbit_sat.py); AI-assisted (Claude)"
+  ],
+  "seed": null,
+  "git": {
+    "commit": "5effe05aa3137d367958dc501b906b7f74ef545b",
+    "dirty": false
+  },
+  "generated": "2026-10-25",
+  "file": "arrays/orbit_t2_v3_k15_N15_n15o1f0s1h0c0.txt",
+  "sha256": "b3fed0cbcc629803d66901b649bf6c1ed5fd3256e1c54dd4598048e0d631e969",
+  "dont_cares": 0,
+  "verifiers": {
+    "ours (ca.verify numpy)": {
+      "exit": 0,
+      "summary": "VERIFIED: CA(N=15; t=2, k=15, v=3) - all 105 column sets cover all 9 tuples"
+    },
+    "ca-tools": {
+      "tool": "ca-tools ca_verify.c (WSL)",
+      "exit": 0,
+      "output": [
+        "VERIFIED: CA(N=15; t=2, k=15, v=3) - all 105 column sets fully cover all 9 tuples"
+      ],
+      "source_sha256": "b8db7a4d7a3d250b63f9e9cc97362eb5467fb874fb0d22e575d477179b77e2d1",
+      "binary_sha256": "5ddcfb043ca130358f9216159bc8262b6ecd4e758652cb382ce080f5eb72fd42"
+    },
+    "ours (ca_check.c)": {
+      "exit": 0
+    }
+  },
+  "snapshot": {
+    "table_N": 15,
+    "table_row_k": 20,
+    "table_source": "tabu search (Nurmela)",
+    "status": "matches N (table row has larger k)"
+  },
+  "claim_status": "matched: N equals the current best 15 (snapshot / Smolen 62f5015)",
+  "verified": true
+}

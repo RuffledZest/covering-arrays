@@ -1,0 +1,52 @@
+{
+  "name": "ckdouble_t3_v3_k32_N81",
+  "t": 3,
+  "k": 32,
+  "v": 3,
+  "N": 81,
+  "construction": "Chateauneuf-Kreher doubling (Phase 5a T3 follow-up)",
+  "params": {
+    "d3": "arrays/cyclic_starter_A_n16.txt",
+    "d2": "arrays/orbit_t2_v3_k16_N15_n5o3f1s3h0c0.txt (first 16 columns)",
+    "k_ingredient": 16,
+    "v": 3
+  },
+  "references": [
+    "M. Chateauneuf, D. L. Kreher, J. Combin. Des. 10 (2002), Thm 4.5; ingredients from Phase 4 (cyclic starter) and Phase 5a (orbit-starter SAT); AI-assisted (Claude)"
+  ],
+  "seed": null,
+  "git": {
+    "commit": "5effe05aa3137d367958dc501b906b7f74ef545b",
+    "dirty": true
+  },
+  "generated": "2026-10-25",
+  "file": "arrays/ckdouble_t3_v3_k32_N81.txt",
+  "sha256": "fed490b858ad6408d1814e66403fb41c65d151572fee70ae3957df2af49e4afc",
+  "dont_cares": 0,
+  "verifiers": {
+    "ours (ca.verify numpy)": {
+      "exit": 0,
+      "summary": "VERIFIED: CA(N=81; t=3, k=32, v=3) - all 4960 column sets cover all 27 tuples"
+    },
+    "ca-tools": {
+      "tool": "ca-tools ca_verify.c (WSL)",
+      "exit": 0,
+      "output": [
+        "VERIFIED: CA(N=81; t=3, k=32, v=3) - all 4960 column sets fully cover all 27 tuples"
+      ],
+      "source_sha256": "b8db7a4d7a3d250b63f9e9cc97362eb5467fb874fb0d22e575d477179b77e2d1",
+      "binary_sha256": "5ddcfb043ca130358f9216159bc8262b6ecd4e758652cb382ce080f5eb72fd42"
+    },
+    "ours (ca_check.c)": {
+      "exit": 0
+    }
+  },
+  "snapshot": {
+    "table_N": 81,
+    "table_row_k": 32,
+    "table_source": "Chateauneuf-Kreher doubling",
+    "status": "reproduced (N and k match a table row)"
+  },
+  "claim_status": "reproduced: N equals the current best (table: Chateauneuf-Kreher doubling)",
+  "verified": true
+}
