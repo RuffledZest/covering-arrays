@@ -142,3 +142,14 @@ def test_probable_alone_never_reaches_tier_a():
             assert tier(c) == "B", label
     assert tier(classify("Chateauneuf-Kreher doubling")) == "A"
     assert tier(classify("Density Cyclic (Colbourn)")) == "B"  # probable, 2014
+
+
+def test_current_best_uses_smolen_where_better():
+    from ca.records import best_known, current_best, smolen_best
+
+    # v = 5, k = 32: snapshot 349 (Restricted CPHF), Smolen's table has 324 (VERIFIED)
+    assert best_known(3, 32, 5).N == 349
+    assert smolen_best(3, 32, 5).N == 324
+    assert current_best(3, 32, 5).N == 324
+    # where Smolen only repeats the snapshot, the snapshot entry is returned
+    assert current_best(3, 22, 3).N == 66 and current_best(3, 22, 3) == best_known(3, 22, 3)

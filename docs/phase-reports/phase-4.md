@@ -155,3 +155,9 @@ A fresh reviewer sub-agent got CLAUDE.md, this report and the repo, but no worki
   Target A's novelty runs went 27 s over.
 - **The CA(63; 3, 21, 3) candidate** is still a claimed improvement over a record, pending the incomplete
   novelty check. Nothing is outbound.
+
+## Owner decisions (2026-10-25)
+
+Phases 3–4 approved. Next: Phase 5a, "extend the cyclic family" (option 3), with cyclic-invariant SAT for the
+strength-2 ingredient (option 2) as a sub-target. Option 1 (CA(63; 3, 21, 3) novelty) stays with the owner.
+No outbound actions.

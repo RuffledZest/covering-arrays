@@ -1,0 +1,29 @@
+{
+  "file": "smolen_ca_table.csv",
+  "description": "Christopher Smolen's successor table of best-known covering arrays (claims with evidence tiers).",
+  "upstream_repo": "https://github.com/chrispbsmolen/ca-tools",
+  "upstream_commit": "62f5015f80351b7b6c607dfa1a5d57fde5832500",
+  "source_url": "https://raw.githubusercontent.com/chrispbsmolen/ca-tools/62f5015f80351b7b6c607dfa1a5d57fde5832500/table/ca_table.csv",
+  "fetched_on": "2026-10-25",
+  "sha256": "a4e10b91ea9861a96e82af4f58cb6c308fa0839d7fd4ced4399d382723f4f994",
+  "rows": 14211,
+  "columns": [
+    "t",
+    "v",
+    "k",
+    "N",
+    "tier",
+    "source_id",
+    "source_detail",
+    "snapshot_id",
+    "array_sha256",
+    "verify_stamp",
+    "entered",
+    "notes",
+    "lb",
+    "lb_evidence",
+    "construction"
+  ],
+  "semantics": "Each row claims a CA(N; t, k, v). Best for k is the smallest N over rows with k' >= k. ca.records excludes tiers DISPUTED and FAILED_PENDING_RECHECK.",
+  "license": "MIT (Copyright (c) 2026 Christopher Smolen); see LICENSE-ca-tools.txt"
+}

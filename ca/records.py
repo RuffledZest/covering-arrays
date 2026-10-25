@@ -25,6 +25,10 @@ from pathlib import Path
 from ca.sources import classify
 
 CATALOGUE = Path(__file__).resolve().parent.parent / "data" / "snapshot" / "colbourn_catalogue.csv"
+# Smolen's successor table at a pinned commit (data/snapshot/SMOLEN_SOURCE.json). Rows are claims with an
+# evidence tier; unlike the snapshot they are not a staircase (several sources per k).
+SMOLEN = CATALOGUE.parent / "smolen_ca_table.csv"
+SMOLEN_EXCLUDED_TIERS = {"DISPUTED", "FAILED_PENDING_RECHECK"}
 
 
 @dataclass(frozen=True)
@@ -79,6 +83,34 @@ def best_known(t: int, k: int, v: int) -> Entry | None:
         return Entry(t, v, k, v**t, "trivial (all v^t tuples)")
     i = bisect.bisect_left([e.k for e in rows], k)
     return rows[i] if i < len(rows) else None
+
+
+@lru_cache(maxsize=1)
+def load_smolen(path: Path = SMOLEN) -> dict[tuple[int, int], tuple[Entry, ...]]:
+    """Smolen's rows grouped by (t, v), sorted by k, without DISPUTED / FAILED_PENDING_RECHECK rows.
+    Entry.source is "<tier>: <source_detail>"."""
+    out: dict[tuple[int, int], list[Entry]] = {}
+    with open(path, newline="", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            if row["tier"] in SMOLEN_EXCLUDED_TIERS:
+                continue
+            e = Entry(int(row["t"]), int(row["v"]), int(row["k"]), int(row["N"]),
+                      f"{row['tier']}: {row['source_detail']}")
+            out.setdefault((e.t, e.v), []).append(e)
+    return {key: tuple(sorted(es, key=lambda e: (e.k, e.N))) for key, es in out.items()}
+
+
+def smolen_best(t: int, k: int, v: int) -> Entry | None:
+    """Smallest N among Smolen's (non-disputed) rows with k' >= k, or None."""
+    rows = [e for e in load_smolen().get((t, v), ()) if e.k >= k]
+    return min(rows, key=lambda e: (e.N, e.k)) if rows else None
+
+
+def current_best(t: int, k: int, v: int) -> Entry | None:
+    """The better of the Nov 2024 snapshot and Smolen's table (ties go to the snapshot). This is the value a
+    result must beat before the rest of the CLAUDE.md §5 novelty check."""
+    cands = [e for e in (best_known(t, k, v), smolen_best(t, k, v)) if e is not None]
+    return min(cands, key=lambda e: e.N) if cands else None
 
 
 def sources(t: int, v: int) -> Counter:
