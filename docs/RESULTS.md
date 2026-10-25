@@ -25,6 +25,8 @@ most likely an unrecorded member of that family, not a new method. It improves n
 | Fusion and other documented negatives (fused Bush / CK / RMS to v = 6, RMS q = 3, cyclotomy q = 127 type 4a = 768) | 10 | above table, kept as evidence |
 | CA(63; 3, 21, 3) | 1 | candidate improvement |
 
+Counts use §5's definitions. Three arrays counted here as reproduced (`orbit_t2_v3_k20_N15_*`, `orbit_t3_v3_k14_N45_*`, `orbit_t3_v3_k16_N51_*`, each equal to a table row's N and k) say "matched" in their sidecars' `claim_status`; the sidecars' `snapshot.status` says reproduced.
+
 Provenance sidecars (`arrays/*.json`) give construction, parameters, commit, date, both verifiers' output and
 the table value at the time.
 
@@ -36,7 +38,7 @@ the table value at the time.
 | 1 Foundation | Own verifier (Python reference, numpy, C), negative tests. **All 5 verifiers agree on 118 test arrays.** `records.py`. All 254 source labels for t = 3–4, v = 3–6 classified; ranked target list | done | `phase-1.md`, `docs/phase-1/` |
 | 2 Reproduce | **35 table rows reproduced** at the time (Bush, CK doubling, RMS, fused RMS, cyclotomy; CPHF expansion). CAN(3, 128, 6) ≤ 762 not supported (768 instead): **known already**, Smolen found it first. Fusion v = 7–9 → 6 never beats a v = 6 record: **negative result**. 2-row CPHF annealing: none found (negative). ca-tools `ca_verify.py` false positive on out-of-range symbols: found, the owner posted the issue | done | `phase-2.md` |
 | 4 Extend (ingredients for CK doubling) | Exhaustive one-starter cyclic search: reproduced CA(45; 3, 14, 3), CA(51; 3, 16, 3), CA(66; 3, 22, 3); **found CA(63; 3, 21, 3)**. Plain SAT for strength-2 ingredients: all 6 UNKNOWN (negative) | done | `phase-4.md` |
-| 5a Cyclic family (orbit-starter SAT) | Cyclic-invariant SAT gave 13 CA(15; 2, k, 3) matches, refuted 65 forms (all 13 finished N = 14 forms UNSAT); rebuilt CK records CA(75; 3, 28, 3) and CA(81; 3, 32, 3); two-starter forms rebuilt 45/51. v = 4–6 settled nothing. 75 UNSAT answers agree with a second solver (not DRAT-certified) | done | `phase-5a.md` |
+| 5a Cyclic family (orbit-starter SAT) | Cyclic-invariant SAT gave 13 CA(15; 2, k, 3) matches, refuted 75 forms (65 in T3, among them all 13 finished N = 14 forms; 10 in T1); rebuilt CK records CA(75; 3, 28, 3) and CA(81; 3, 32, 3); two-starter forms rebuilt 45/51. v = 4–6 settled nothing. 75 UNSAT answers agree with a second solver (not DRAT-certified) | done | `phase-5a.md` |
 | 5b Rerun, design, consolidation | Rerun R1 (see below); design note for v = 4–6; this file; a submission draft | done | `phase-5b.md` |
 
 ## Phase 5b rerun R1 (T1 / T1b forms that never ran, smallest first, 60 min)

@@ -1,6 +1,6 @@
 # Phase 5b: novelty update, rerun of the untried v = 3 forms, design note, consolidation
 
-Date: 2026-10-25 · Status: **REPORT_STATUS**
+Date: 2026-10-25 · Status: **done; review gate passed (fixes below); stopped for the owner**
 
 Owner's instructions after approving Phase 5a. Plan with budget (written before the rerun):
 `docs/phase-5b/plan.md`. Nothing outbound.
@@ -19,15 +19,16 @@ reported, with its caveats:
 
 New status: **candidate improvement; novelty check complete as far as public sources allow.** Updated in
 `docs/results/CA63_3_21_3.md`, the sidecar `arrays/cyclic_starter_B_n20.json` (`claim_status`, plus a
-`claim_status_updated` field; array and hash unchanged) and `scripts/save_phase4_arrays.py` (same string, so a
-regeneration gives the same status). We also re-checked Smolen's table at its newest commit, `c63621d`
-(2026-10-25 15:36 UTC): still 66 at k = 21, nothing lower for k ≥ 21.
+`claim_status_updated` field; array and hash unchanged) and `scripts/save_phase4_arrays.py` (same `claim_status` string; a regeneration would drop the
+`claim_status_updated` field, which exists only in the sidecar). We also re-checked Smolen's table at its newest commit, `c63621d`
+(2026-10-25 15:36 UTC): still 66 at k = 21, nothing lower for k ≥ 21 (commit, table sha256 and rows in
+`docs/phase-5b/smolen_c63621d.json`; also added to the result note's novelty table).
 
 ## 2. Rerun R1
 
 **Ran 21:59:44–22:59:41 (60.0 min wall clock ≤ 60), 3 workers, 120 s cap; solver time 179 min summed over the
 workers (59.7 min per worker).** No instance ran past its cap; no error. Log: `docs/phase-5b/runs.csv` (207 rows).
-`build/gate/` is empty.
+No gate was reached (`build/gate/` was never created).
 
 | source | forms | SAT | UNSAT | UNKNOWN | not run |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -98,8 +99,41 @@ but 77 at v = 6, where Form B does not apply.
 
 ## Review gate (CLAUDE.md §12)
 
-REVIEW_SECTION
+A fresh reviewer sub-agent got CLAUDE.md, this report and the repo (commit 111f92a), but no working notes. It:
+- re-derived every number in this report and in `docs/RESULTS.md` (R1 counts, times, clause ranges, N/best
+  ranges, the 24 N = 27 forms, sidecar categories, design-note arithmetic and target counts); all matched;
+- ran the tests (366 passed);
+- re-verified 8 arrays (including CA(63) and the draft copy) with our verifier, ca-tools `ca_verify.py` and
+  `ca_verify.c`: all exit 0, sha256 equal to the sidecars; negative tests on CA(63) (drop a row, change a cell,
+  claim t = 4) fail in both verifiers; the regeneration recipe in the submission rebuilds the array exactly;
+- re-solved 5 R1 instances with CaDiCaL and Glucose 4 (19,738–1.9M clauses): all UNSAT, as logged; confirmed
+  `instances("R1")` is exactly the Phase 5a T1 / T1b "not run" set;
+- checked the draft against Smolen's README and against the result note.
+
+**No blockers.** Findings and fixes:
+
+| # | finding | fix |
+| --- | --- | --- |
+| 1 | Submission `construction` stated "same family as Cyclic (Colbourn)" as fact; the result note calls it an inference | Now "probably the same family … (inferred from sizes)"; Smolen's check re-run on the edited draft: still PASS, report replaced |
+| 2 | The c63621d re-check of Smolen's table was not reproducible from the repo; result note's novelty table still showed only 55fd905 | `docs/phase-5b/smolen_c63621d.json` (commit, URL, table sha256, rows); row added to the result note |
+| 3 | "Regeneration gives the same status" ignored the new `claim_status_updated` field, which only the sidecar has | Wording corrected in §1 |
+| 4 | Runner logs every UNKNOWN as "killed at deadline", though 75 of 78 (and 165 in Phase 5a) were cap kills | Runner now writes "killed at cap" or "killed at target deadline"; existing logs left as they are (the report's counts use `seconds`) |
+| 5 | "`build/gate/` is empty": the directory was never created | Reworded |
+| 6 | Hard-coded "own candidate CA(63; 3, 21, 3)" label in the runner | Label built from the form's own N, t, k, v |
+| 7 | Design note: cyclotomy special case muddled (λ_u = 0 on the index-v subgroup) | Restated: M = GF(p)^×, λ_u = log u mod v |
+| 8 | Design note: M-orbit counts hold only for a suitable subgroup of that order | Said so |
+| 9 | Three arrays counted "reproduced" in RESULTS.md have "matched" in their sidecars' `claim_status` | Noted in RESULTS.md (their `snapshot.status` says reproduced); sidecars not rewritten |
+| 10 | RESULTS.md: Phase 5a "refuted 65" was T3 only | Now 75 (65 T3 + 10 T1) |
+| 11 | Submission `source_detail` is a recipe, not a URL or command | **Not changed:** already owner decision 2 in the drafts README (repo private) |
+| 12 | Report placeholders | Filled |
+| 13 | New R1 test is partly circular (same CSV filter as the selector), labels compared without target | **Not changed:** it still rebuilds the forms from `TARGETS` and checks count and order; the reviewer confirmed no T1 / T1b label collisions |
 
 ## Human gates
 
-GATES_SECTION
+**Stopping for the owner,** as instructed.
+- **Outbound:** the submission draft (not part of this public repo) is ready but unsent. Sending, and the credit / slug /
+  source_detail choices, are the owner's.
+- **Claimed improvement:** CA(63; 3, 21, 3) stays a candidate; any public claim is the owner's call.
+- **Plan change:** whether to run anything from the v = 4–6 design note (it needs a proof step first), or raise
+  the per-instance cap for the open v = 3 forms.
+- No budget was exceeded; nothing was installed.

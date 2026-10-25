@@ -1,0 +1,19 @@
+{
+ "upstream_repo": "https://github.com/chrispbsmolen/ca-tools",
+ "upstream_commit": "c63621d0e64ee834d156770c396ff1d355541ea6",
+ "commit_date": "2026-10-25T15:36:38Z",
+ "file": "table/ca_table.csv",
+ "source_url": "https://raw.githubusercontent.com/chrispbsmolen/ca-tools/c63621d0e64ee834d156770c396ff1d355541ea6/table/ca_table.csv",
+ "fetched_on": "2026-10-25",
+ "sha256": "aae75dd6202bccd4fca581bffb6fa6019395a033bfb50bd86cceb99406b64846",
+ "lines_including_header": 14215,
+ "t3_v3_rows_k20_to_26": [
+  "3,3,20,59,CITED,simulated annealing (AG-TJ-H)",
+  "3,3,22,66,CITED,Cyclic (Colbourn)",
+  "3,3,23,69,CITED,Cyclic (Colbourn)",
+  "3,3,24,71,CITED,simulated annealing (AG-TJ-H)",
+  "3,3,26,72,CITED,simulated annealing (AG-TJ-H)",
+  "3,3,26,99,VERIFIED,IPOG-F (NIST)"
+ ],
+ "note": "Novelty re-check only; the table file itself is not stored (the pinned copy is 62f5015 in data/snapshot)."
+}

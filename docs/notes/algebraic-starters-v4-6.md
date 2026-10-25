@@ -32,8 +32,8 @@ the shift λ_u is absorbed by the symbol development, so the set of rows is inva
 relabelling symbols by μ_u.
 
 - **Unknowns.** The starter is fixed by its values on one representative of each M-orbit on Z_n (plus the λ_u,
-  determined by a generator of M if M is cyclic). Examples of the number of M-orbits on Z_n for the largest
-  cyclic M: n = 21 → 5 (|M| = 6); n = 63 → 12 (|M| = 6); n = 31 → 2 (|M| = 30); n = 35 → 5 (|M| = 12);
+  determined by a generator of M if M is cyclic). Examples of the number of M-orbits on Z_n for a suitable
+  cyclic M of the largest order (other subgroups of that order give more orbits; counts include {0}): n = 21 → 5 (|M| = 6); n = 63 → 12 (|M| = 6); n = 31 → 2 (|M| = 30); n = 35 → 5 (|M| = 12);
   n = 124 → 7 (|M| = 30). So 4^21 becomes at most 4^5·(choices of λ), which is exhaustive in milliseconds.
 - **Coverage condition.** Under Z_n ⋊ M, the t-set orbits shrink by up to |M|, so the per-instance check is
   about |M| times cheaper. **(unproved)** The orbit-starter coverage theorem (`docs/proofs/orbit-starter.md`)
@@ -41,8 +41,8 @@ relabelling symbols by μ_u.
   the multiplier action with the symbol relabelling μ_u. This should be a short argument (relabelling symbols
   in every column at once preserves coverage), but it must be written out, including how the fixed columns
   and constant rows transform.
-- **Where it fits.** Cyclotomic vectors are the special case M = index-v subgroup of GF(p)^×, μ = id,
-  λ_u = log u mod v (Colbourn 2010; our `ca/constructions/cyclotomy.py`). Form A keeps the multiplier
+- **Where it fits.** Cyclotomic vectors are the special case n = p prime, M = GF(p)^× (the whole
+  multiplier group), μ = id, λ_u = log u mod v; restricted to the index-v subgroup they are invariant with λ = 0 (Colbourn 2010; our `ca/constructions/cyclotomy.py`). Form A keeps the multiplier
   structure but allows other M, composite n, several orbits and the Phase 5a extras.
 - **Implementation cost.** Small. Add equality constraints to `ca/search/orbit_sat.py` (or enumerate the
   orbit representatives directly in C), and quotient the t-set orbits by M.

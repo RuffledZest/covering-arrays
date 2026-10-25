@@ -79,7 +79,7 @@ def base_row(tid, F, best_n, nv, nc, cap, start=None):
     best = current_best(F.t, F.k, F.v)
     source = best.source[:60] if best else ""
     if best is None or best_n < best.N:
-        source = "own candidate CA(63; 3, 21, 3)"
+        source = f"own candidate CA({best_n}; {F.t}, {F.k}, {F.v})" if best is not None else "no table row"
     when = dt.datetime.fromtimestamp(start or time.time()).isoformat(timespec="seconds")
     return {"date": when, "target": tid, "form": F.label(), "t": F.t, "v": F.v, "k": F.k,
             "N": F.N, "best_N": best_n, "best_source": source,
@@ -141,7 +141,7 @@ def run_target(tid: str) -> int:
             row = base_row(tid, F, best_n, nv, nc, cap, start)
             st, val = out
             if st == "killed":
-                finish(row, "UNKNOWN", job.seconds, "killed at deadline")
+                finish(row, "UNKNOWN", job.seconds, "killed at cap" if job.seconds >= cap - 0.5 else "killed at target deadline")
                 continue
             if st == "error":
                 finish(row, "error", job.seconds, str(val)[:200])
