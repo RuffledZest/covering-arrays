@@ -16,8 +16,8 @@
   ],
   "seed": null,
   "git": {
-    "commit": "5effe05aa3137d367958dc501b906b7f74ef545b",
-    "dirty": true
+    "commit": "91f39ce612f84710e0ef852d8ff054362c2bc439",
+    "dirty": false
   },
   "generated": "2026-10-25",
   "file": "arrays/ckdouble_t3_v3_k28_N75.txt",

@@ -82,3 +82,15 @@ table first (largest N / best), then by encoding size.
 - Matches are saved to `arrays/` with provenance ("matched").
 - Every instance is logged in `docs/phase-5a/runs.csv`, including skipped and not-run instances.
 - After the runs: `docs/phase-reports/phase-5a.md`, the §12 review gate, and an update to `docs/STATUS.md`.
+
+## Amendments (after the runs, review gate 2026-10-25; the text above is unchanged)
+
+- T1's instance count is 121 with **110** "improve" rows, not 111: commit 5effe05 (before the runs) made N = 63 at
+  k = 21 a match of our own candidate. "13 too large" used a 3M-clause threshold from an earlier draft; the runner
+  uses 6M (`INSTANCE_CLAUSES`), and T1 had none over it. The unused `MAX_CLAUSES` constant was removed.
+- "Too large" is checked only when a form reaches the front of the queue, so forms over 6M that were never
+  reached are logged "not run". The report gives the full count (449).
+- The runner now sends a SAT answer below the **published** table to the human gate even when it only matches
+  our own candidate, and labels such rows' source "own candidate (novelty check incomplete)". It logs each
+  instance's start time in `date`.
+- UNSAT answers were cross-checked with Glucose 4 (`scripts/crosscheck_unsat.py`), which was not in the plan.

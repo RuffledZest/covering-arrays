@@ -69,7 +69,9 @@ not combine them. Swapping starters and symbol automorphisms are further symmetr
 Not using them makes the search slower, but never wrong.
 
 So an UNSAT answer for a form, under (N2) alone, means **no array of that form exists**, provided the
-encoding below is a faithful transcription of (★).
+encoding below is a faithful transcription of (★) **and the SAT solver is correct**. The Phase 5a UNSAT
+answers come from CaDiCaL 1.5.3 without a DRAT/LRAT proof, so they are solver answers, not checked
+certificates; they were re-solved with Glucose 4 as a cross-check (`docs/phase-5a/unsat_crosscheck.csv`).
 
 ## Encoding (as implemented)
 
