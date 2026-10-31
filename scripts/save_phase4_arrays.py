@@ -29,8 +29,8 @@ ARRAYS = [
     ("cyclic_starter_A_n16", "0121101110200100", "A", None),
     ("cyclic_starter_C_n22", "0112010211012210100000", "C", None),  # reproduces "Cyclic (Colbourn)" 66
     ("cyclic_starter_B_n20", "01210221211222201110", "B",
-     "candidate improvement; novelty check complete as far as public sources allow, with caveats (2026-10-25; snapshot, Smolen 55fd905, 62f5015, c63621d: 66). Not submitted; "
-     "nothing outbound. See docs/results/CA63_3_21_3.md"),
+     "accepted record: merged into Smolen's ca-tools table on 2026-10-31 (PR #3, merge commit 3718f83; "
+     "added by bot commit 3f71ca8 as VERIFIED, previous best 66). See docs/results/CA63_3_21_3.md"),
 ]
 
 

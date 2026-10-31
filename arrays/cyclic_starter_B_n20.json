@@ -47,7 +47,17 @@
     "table_source": "Cyclic (Colbourn)",
     "status": "BELOW TABLE - run novelty checks before any claim"
   },
-  "claim_status": "candidate improvement; novelty check complete as far as public sources allow, with caveats (2026-10-25; snapshot, Smolen 55fd905, 62f5015, c63621d: 66). Not submitted; nothing outbound. See docs/results/CA63_3_21_3.md",
+  "claim_status": "accepted record: merged into Smolen's ca-tools table on 2026-10-31 (PR #3, merge commit 3718f83; added by bot commit 3f71ca8 as VERIFIED, status `exceeds_snapshot`, previous best 66, same sha256). Novelty check complete as far as public sources allow, with caveats. See docs/results/CA63_3_21_3.md",
   "verified": true,
-  "claim_status_updated": "2026-10-25: was 'novelty check incomplete'; Torres-Jimenez site reviewed by the owner via the Wayback Machine (no t = 3 / v = 3 arrays archived)"
+  "claim_status_updated": "2026-11-01: was 'candidate improvement; novelty check complete as far as public sources allow, with caveats'; merged into Smolen's table (PR #3); earlier, 2026-10-25: was 'novelty check incomplete'; Torres-Jimenez site reviewed by the owner via the Wayback Machine (no t = 3 / v = 3 arrays archived)",
+  "smolen_table": {
+    "pr": "https://github.com/chrispbsmolen/ca-tools/pull/3",
+    "merged": "2026-10-31T22:32:08Z",
+    "merge_commit": "3718f83174acc636dbb3c16d82137ceea1e639c5",
+    "table_commit": "3f71ca8af787ea8ad7c4dacf58139cf564557a13",
+    "file": "table/arrays/CA_63_3_21_3.txt",
+    "status": "exceeds_snapshot",
+    "verify_stamp": "ca_verify 3718f83 2026-10-31 github-actions",
+    "previous_best": 66
+  }
 }

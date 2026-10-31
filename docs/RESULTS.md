@@ -1,18 +1,19 @@
 # Results so far (Phases 0–5b)
 
-*Consolidated 2026-10-25. One line per item: what it is, its status, and where the evidence is. Statuses use
+*Consolidated 2026-10-25; CA(63; 3, 21, 3) status updated 2026-11-01. One line per item: what it is, its status, and where the evidence is. Statuses use
 CLAUDE.md §5's words: **reproduced** (same N and k as a table row), **matched** (same N, table row has larger
-k), **candidate improvement** (below every table we could check), **negative result**, or **known already**.
-Nothing has been published or submitted by this project. All work was done with an AI assistant (Claude);
+k), **candidate improvement** (below every table we could check), **accepted record** (a candidate merged into
+Smolen's table), **negative result**, or **known already**. The one outbound submission is CA(63; 3, 21, 3)
+(owner-approved, Smolen's PR #3, merged 2026-10-31); nothing else has been published or submitted. All work was done with an AI assistant (Claude);
 every array is checked by our verifier and by ca-tools' independent `ca_verify`.*
 
 ## Headline
 
 | item | status | evidence |
 | --- | --- | --- |
-| **CA(63; 3, 21, 3)**, one-starter cyclic array (variant B: Z₂₀ + ∞, developed mod 3, 3 constant rows) | **candidate improvement** (table and Smolen: 66). Novelty check complete as far as public sources allow, with caveats. Not submitted. | `arrays/cyclic_starter_B_n20.{txt,json}`; `docs/results/CA63_3_21_3.md`; proof `docs/proofs/cyclic-starter.md`; 4 verifiers + the owner's rebuild; Smolen's submission check passes locally  |
+| **CA(63; 3, 21, 3)**, one-starter cyclic array (variant B: Z₂₀ + ∞, developed mod 3, 3 constant rows) | **accepted record**: merged into Smolen's table 2026-10-31 (PR #3, merge 3718f83; bot commit 3f71ca8, VERIFIED, previous best 66). Novelty check complete as far as public sources allow, with caveats. | `arrays/cyclic_starter_B_n20.{txt,json}`; `docs/results/CA63_3_21_3.md`; proof `docs/proofs/cyclic-starter.md`; 4 verifiers + the owner's rebuild; Smolen's submission check passes locally  |
 
-Caveats on the candidate (from the result note): Torres-Jimenez's t = 3 / v = 3 array files were never
+Caveats on the record (from the result note; acceptance does not remove them): Torres-Jimenez's t = 3 / v = 3 array files were never
 archived, so they could not be checked; the "Cyclic (Colbourn)" construction is unpublished, and our array is
 most likely an unrecorded member of that family, not a new method. It improves no other table entry.
 
@@ -23,7 +24,7 @@ most likely an unrecorded member of that family, not a new method. It improves n
 | Table rows rebuilt exactly (Bush OAs, CK doublings, RMS, CPHF-RMS, cyclotomy, cyclic starters, orbit forms, fused RMS q = 11 → 10 and 9 → 8) | 46 | reproduced |
 | Strength-2 ingredients CA(15; 2, k, 3), k = 11–18 (orbit-starter SAT) | 12 | matched |
 | Fusion and other documented negatives (fused Bush / CK / RMS to v = 6, RMS q = 3, cyclotomy q = 127 type 4a = 768) | 10 | above table, kept as evidence |
-| CA(63; 3, 21, 3) | 1 | candidate improvement |
+| CA(63; 3, 21, 3) | 1 | accepted record (Smolen's table, 2026-10-31) |
 
 Counts use §5's definitions. Three arrays counted here as reproduced (`orbit_t2_v3_k20_N15_*`, `orbit_t3_v3_k14_N45_*`, `orbit_t3_v3_k16_N51_*`, each equal to a table row's N and k) say "matched" in their sidecars' `claim_status`; the sidecars' `snapshot.status` says reproduced.
 
@@ -68,5 +69,6 @@ Cyclotomy (Colbourn 2010) has no general proof here: which (q, type) works is ch
 
 ## Open items (owner's decisions)
 
+- Smolen submission: sent; merged 2026-10-31.
 - Whether to run anything from the v = 4–6 design note (needs a proof step and a plan first).
 - DRAT checking of the UNSAT answers (needs a software install).
