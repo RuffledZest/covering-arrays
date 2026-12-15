@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use the CA(63; 3, 21, 3) array or this code, please cite it as below."
+title: "covering-arrays: verified covering-array constructions and a CA(63; 3, 21, 3) record"
+type: software
+authors:
+  - alias: RuffledZest
+repository-code: "https://github.com/RuffledZest/covering-arrays"
+license: MIT
+date-released: "2026-12-16"
+keywords:
+  - covering arrays
+  - combinatorial testing
+  - combinatorial design
+  - finite fields
+  - cyclic construction
+  - software testing
+abstract: >-
+  Verified constructions of covering arrays with provenance, independent verifiers (Python, numpy, C),
+  reproductions of published records, and a CA(63; 3, 21, 3) from an exhaustive one-starter cyclic
+  search (previous best 66), accepted into Smolen's table of best-known covering arrays (ca-tools PR #3).

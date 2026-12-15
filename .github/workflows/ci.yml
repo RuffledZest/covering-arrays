@@ -1,13 +1,12 @@
 name: tests
 
-# Manual only: the owner's Actions minutes are nearly used up. Run pytest locally on Windows
-# before pushing; trigger this from the Actions tab (or `gh workflow run tests`) when a remote
-# check is worth the minutes. Windows runners bill at 2x, so the default is a single Linux job.
+# Manual only: trigger from the Actions tab (or `gh workflow run tests`). The default is a single
+# Linux job; tick "windows" to add a Windows run.
 on:
   workflow_dispatch:
     inputs:
       windows:
-        description: "Also run on windows-latest (bills 2x)"
+        description: "Also run on windows-latest"
         type: boolean
         default: false
 
