@@ -75,7 +75,7 @@ table first (largest N / best), then by encoding size.
 
 ## Rules
 
-- **Any SAT answer with N < current best stops everything** (CLAUDE.md §12 human gate).
+- **Any SAT answer with N < current best stops everything** (docs/METHOD.md §12 human gate).
   - The runner kills all jobs and writes the array to `build/gate/`.
   - Then: both verifiers, and the full §5 novelty check (snapshot, Smolen, quick arXiv/GitHub search). Then
     stop for the owner.

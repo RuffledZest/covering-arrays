@@ -83,7 +83,7 @@ but 77 at v = 6, where Form B does not apply.
     to ours, 3 constant rows. Report saved next to the draft. Credit, slug and source_detail need the owner's
     choice (listed in the drafts README).
 
-## Rules check (CLAUDE.md §5)
+## Rules check (docs/METHOD.md §5)
 
 - Verification: no new arrays were saved this phase (R1 found none). The draft submission's array is the
   existing `arrays/cyclic_starter_B_n20.txt`, byte-identical (sha256 `72bc81f2…fecd62`); Smolen's own check
@@ -97,9 +97,9 @@ but 77 at v = 6, where Form B does not apply.
   running his checker locally (no `--apply`, nothing pushed) is read-only.
 - Reproducibility: `python scripts/run_orbit_targets.py R1` (which UNKNOWNs finish depends on machine speed).
 
-## Review gate (CLAUDE.md §12)
+## Review gate (docs/METHOD.md §12)
 
-A fresh reviewer sub-agent got CLAUDE.md, this report and the repo (commit 111f92a), but no working notes. It:
+A fresh reviewer sub-agent got docs/METHOD.md, this report and the repo (commit 111f92a), but no working notes. It:
 - re-derived every number in this report and in `docs/RESULTS.md` (R1 counts, times, clause ranges, N/best
   ranges, the 24 N = 27 forms, sidecar categories, design-note arithmetic and target counts); all matched;
 - ran the tests (366 passed);

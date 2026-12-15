@@ -68,7 +68,7 @@ Reading it:
 | 4 | 5 | 48 | 1 (2%) | 0 | 2 |
 | 4 | 6 | 162 | 78 (48%) | 41 | 6 |
 
-Answer to CLAUDE.md §11 for this range: **t = 3, v = 6** has the largest pre-2015 share (84%, mostly CCL
+Answer to docs/METHOD.md §11 for this range: **t = 3, v = 6** has the largest pre-2015 share (84%, mostly CCL
 2008). Next come t = 3, v = 3, t = 4, v = 3 and t = 4, v = 6 at about half each. In the t = 4 slices much of
 that is 2010 cyclotomy, which is algebraic and not a soft target. The v = 4 and v = 5 slices were largely
 re-set after 2015 by CPHF methods.

@@ -136,7 +136,7 @@ rows as the direct trace construction. Bush is a 1-row CPHF (tested).
 A structured attempt for t = 3 (affine plane as GF(q²), second row a power map) works only for
 q = 3. For q = 5 at least 24 triples stay uncovered. These records came from dedicated searches (SMC's,
 and Torres-Jimenez's 3-stage method). A generic annealer with a 10-minute budget does not match them,
-which fits CLAUDE.md lesson 1. No arrays from search were saved.
+which fits docs/METHOD.md lesson 1. No arrays from search were saved.
 
 ## Proofs and notes
 
@@ -186,9 +186,9 @@ The owner confirmed independently that the bug is present at ca-tools commit 563
   ~50 s. This is fine for now and would need a log-table field for q ≥ 13.
 - The t = 2 "orthogonal array fuse" rows (v = 16, 24) use Colbourn's 3-row Bose fusion, which was not implemented.
 
-## Review gate (CLAUDE.md §12), 2026-10-25
+## Review gate (docs/METHOD.md §12), 2026-10-25
 
-A fresh reviewer sub-agent got CLAUDE.md, this report and the repo, but no working notes. It re-derived
+A fresh reviewer sub-agent got docs/METHOD.md, this report and the repo, but no working notes. It re-derived
 every count from the sidecars and CSVs, re-ran `fuse_analysis.py` (output unchanged) and the test suite
 (232 passed), and re-verified 12 saved arrays with both verifiers (8 chosen at random with seed 20261025,
 plus large ones and ones with don't-cares). All of those passed. It re-checked the proofs line by line

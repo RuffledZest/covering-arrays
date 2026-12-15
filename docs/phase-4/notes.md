@@ -26,7 +26,7 @@ we cannot do today.
 allow**, and structured search (e.g. cyclic or cover-starter forms that shrink the search space) where
 they don't. The v = 3 strength-2 ingredients (CA(15; 2, k, 3), k = 14–20) are small enough for SAT
 or CP-SAT. The strength-3 ones (45–59 rows × 14–20 columns over 3 symbols) are at the edge, and a
-symmetry assumption (cyclic or starter) is probably needed. Exploration rules from CLAUDE.md apply:
+symmetry assumption (cyclic or starter) is probably needed. Exploration rules from docs/METHOD.md apply:
 search is for small ingredients, every result goes through both verifiers, and novelty checks come
 before any claim.
 

@@ -70,7 +70,7 @@ anything else is an input error (exit 2).
 
 ## How this affects our own pipeline
 
-CLAUDE.md requires every array to pass ca-tools' verifier as well as ours. `ca.provenance` uses the
+docs/METHOD.md requires every array to pass ca-tools' verifier as well as ours. `ca.provenance` uses the
 **C build** of ca-tools when available (on this machine through WSL) and falls back to the Python
 version only if no C build exists. Our own verifier rejects out-of-range symbols first, and every
 saved array records which ca-tools build checked it. So item 1 cannot let a bad array through our

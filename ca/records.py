@@ -108,7 +108,7 @@ def smolen_best(t: int, k: int, v: int) -> Entry | None:
 
 def current_best(t: int, k: int, v: int) -> Entry | None:
     """The better of the Nov 2024 snapshot and Smolen's table (ties go to the snapshot). This is the value a
-    result must beat before the rest of the CLAUDE.md §5 novelty check."""
+    result must beat before the rest of the docs/METHOD.md §5 novelty check."""
     cands = [e for e in (best_known(t, k, v), smolen_best(t, k, v)) if e is not None]
     return min(cands, key=lambda e: e.N) if cands else None
 

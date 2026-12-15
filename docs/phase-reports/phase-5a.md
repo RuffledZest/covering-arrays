@@ -104,7 +104,7 @@ Two independent solvers agreeing is strong evidence but still not a checked proo
 T3 refutations) would need a proof checker such as drat-trim, which is not installed (installing software is
 a human gate).
 
-## Rules check (CLAUDE.md §5)
+## Rules check (docs/METHOD.md §5)
 
 - Verification: every saved array (15 orbit arrays, 2 doublings) passed our verifier and ca-tools' `ca_verify`
   (exit 0, in the sidecars).
@@ -129,9 +129,9 @@ Options, none started:
 3. Stop the cyclic line here and move on.
 Option 1 from Phase 4 (CA(63; 3, 21, 3) novelty) stays with the owner.
 
-## Review gate (CLAUDE.md §12), 2026-10-25
+## Review gate (docs/METHOD.md §12), 2026-10-25
 
-A fresh reviewer sub-agent got CLAUDE.md, this report and the repo, but no working notes. It:
+A fresh reviewer sub-agent got docs/METHOD.md, this report and the repo, but no working notes. It:
 - re-derived every number in the per-target table, the T3 and T1 details and the doubling lookups from
   `runs.csv`; all matched;
 - ran the tests (364 passed);

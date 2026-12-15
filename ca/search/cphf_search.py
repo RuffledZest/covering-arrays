@@ -1,7 +1,7 @@
 """Simulated-annealing search for small covering perfect hash families (exploration tool).
 
 Finds an n x k (S)CPHF over GF(q) for strength t: every t-set of columns must be nonsingular in
-at least one row (see ca.constructions.cphf). CLAUDE.md allows search for small ingredients; every
+at least one row (see ca.constructions.cphf). docs/METHOD.md allows search for small ingredients; every
 result is re-checked by ca.constructions.cphf.uncovered_sets and by both CA verifiers after expansion.
 
 Vectors: SCPHF vectors are (1, h_1, ..., h_{t-1}), i.e. points of the affine space AG(t-1, q);

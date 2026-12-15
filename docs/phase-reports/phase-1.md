@@ -19,15 +19,15 @@ Date: 2026-10-24 · Status: **done, awaiting owner review**
 
 1. **N as integer.** `ca.records.load` converts N with an integrality check and fails on any
    non-integral value. Tests assert all 13,641 raw values are integral and that loaded N are `int`.
-2. **CLAUDE.md k range.** Updated. In fact k reaches 20,000 **only for t = 2**; t = 3–6 stop at 10,000
-   (this matches the report, Sec. 2). CLAUDE.md and `SOURCE.json` now say exactly that.
+2. **docs/METHOD.md k range.** Updated. In fact k reaches 20,000 **only for t = 2**; t = 3–6 stop at 10,000
+   (this matches the report, Sec. 2). docs/METHOD.md and `SOURCE.json` now say exactly that.
 3. **Labels classified only for t = 3–4, v = 3–6, keyed on Report-2026-001.** The key is
    `data/source_map/source_families.csv` (44 label patterns plus one row for the trivial k = t case; each row
    has report page/cluster, reference, confidence and notes).
    `docs/phase-1/label_classification.csv` lists every label with its result. Uncertain labels are
    `unclassified`, never guessed (details below).
 4. **C compiler first.** No native compiler on PATH (no gcc/clang/cl). MSYS2 has only a stub
-   `C:\msys64\etc` folder. **WSL Ubuntu 24.04 already has gcc 13.3**, and CLAUDE.md §6 allows WSL, so
+   `C:\msys64\etc` folder. **WSL Ubuntu 24.04 already has gcc 13.3**, and docs/METHOD.md §6 allows WSL, so
    nothing was installed. `scripts/build_c.py` uses a native compiler when one exists and falls back to WSL gcc.
    The Python verifier was built first, as asked.
 5. **CI manual.** Untouched. Tests run locally before the push.
@@ -144,7 +144,7 @@ t = 4 is cyclotomy (2010, algebraic, not soft). The v = 4 and v = 5 slices were 
 `ca/sources.py`, `data/source_map/source_families.csv`, `third_party/ca-tools/` (pinned, MIT, with
 `SOURCE.md`), `scripts/{build_c.py, make_test_arrays.py, crosscheck.py, make_targets.py}`,
 `tests/{test_verify.py, test_records.py}`, `tests/data/crosscheck/`, `docs/phase-1/`, README,
-CLAUDE.md (§3 k range), `data/snapshot/SOURCE.json` (k-range note).
+docs/METHOD.md (§3 k range), `data/snapshot/SOURCE.json` (k-range note).
 
 Regenerate everything:
 

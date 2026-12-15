@@ -1,4 +1,4 @@
-"""Exhaustive field-axiom tests for ca.gf (CLAUDE.md: our own GF(q) module, exhaustively tested)."""
+"""Exhaustive field-axiom tests for ca.gf (docs/METHOD.md: our own GF(q) module, exhaustively tested)."""
 
 from __future__ import annotations
 

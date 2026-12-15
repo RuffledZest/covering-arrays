@@ -57,7 +57,7 @@ def test_snapshot_shape(source_meta):
 
 
 def test_verifier_imports_nothing_else_from_ca():
-    """CLAUDE.md rule: ca/verify must not import construction or search code."""
+    """docs/METHOD.md rule: ca/verify must not import construction or search code."""
     verify_dir = ROOT / "ca" / "verify"
     offenders = []
     for path in verify_dir.rglob("*.py"):

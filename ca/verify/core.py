@@ -10,7 +10,7 @@ Don't-care entries (``WILD``) follow the "promise" rule of ca-tools / caverify 0
 contributes nothing to a column set in which it has a don't-care, so a verified array stays
 covering however the don't-cares are later filled.
 
-This module must not import anything from the rest of ``ca`` (see CLAUDE.md, working rules).
+This module must not import anything from the rest of ``ca`` (see docs/METHOD.md, working rules).
 """
 
 from __future__ import annotations

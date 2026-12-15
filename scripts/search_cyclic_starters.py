@@ -4,7 +4,7 @@ For each n and variant (A: k = n, N = 3n + 3; B: k = n + 1, N = 3n + 3; C: k = n
 (ca/search/cyclic_starter.c, built by scripts/build_c.py) over all 3^(n-1) starters with x_0 = 0.
 Every run is appended to docs/phase-4/runs.csv. For each solution count > 0 the first starter is built
 and checked with our verifier. If N would beat the snapshot's best for that k, the script STOPS
-(CLAUDE.md §12 human gate) before doing anything else with it.
+(docs/METHOD.md §12 human gate) before doing anything else with it.
 
 Budget: 30 minutes for target A (docs/phase-4/plan.md), checked between runs (a run is not interrupted).
 

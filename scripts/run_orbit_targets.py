@@ -13,7 +13,7 @@ an instance above INSTANCE_CLAUSES is logged "skipped: too large".
 
 Results:
 - SAT with N == current best: verified, saved to arrays/ with provenance as "matched".
-- SAT with N < current best, or below the published table (e.g. equal to our own candidate): HUMAN GATE (CLAUDE.md §12). Every job is killed, the starters and array are
+- SAT with N < current best, or below the published table (e.g. equal to our own candidate): HUMAN GATE (docs/METHOD.md §12). Every job is killed, the starters and array are
   written to build/gate/, and the script stops (exit 2) before anything else.
 - UNSAT: no array of this form exists (docs/proofs/orbit-starter.md, normalisation N2 only).
 - UNKNOWN: killed at the deadline.

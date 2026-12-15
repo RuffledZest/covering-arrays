@@ -2,7 +2,7 @@
 
 Targets and budgets are fixed in docs/phase-4/plan.md (written before running). Each run is appended to
 docs/phase-4/runs.csv. A SAT result is checked with our verifier. If it would beat the snapshot's best
-for that (t, k, v), the script STOPS (CLAUDE.md §12 human gate; owner's rule for Phase 4) before saving or
+for that (t, k, v), the script STOPS (docs/METHOD.md §12 human gate; owner's rule for Phase 4) before saving or
 doing anything else with it (the array is only written to build/gate/ so it is not lost). Matching results
 are saved to arrays/ with provenance.
 

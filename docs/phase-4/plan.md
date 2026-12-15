@@ -8,7 +8,7 @@ Approved tooling: `python-sat` installed in the project venv (version 1.9.dev17,
 for Python 3.13 on Windows). OR-Tools has not been installed. Search kernels in C are built with the existing WSL gcc.
 
 **Rule:** any result that would beat a table entry stops the phase immediately (human gate). The full
-CLAUDE.md §5 novelty check comes first: Nov 2024 snapshot, Smolen's current table, quick arXiv/GitHub
+docs/METHOD.md §5 novelty check comes first: Nov 2024 snapshot, Smolen's current table, quick arXiv/GitHub
 search.
 
 ## The targets and what they need

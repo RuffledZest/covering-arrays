@@ -5,7 +5,7 @@
 - Fetched: 2026-10-24 from `https://raw.githubusercontent.com/chrispbsmolen/ca-tools/<commit>/<file>`
 - Files: `ca_verify.py`, `ca_verify.c`, `README.md`, `LICENSE` (MIT, Christopher Smolen)
 
-Used only as the **second, independent verifier** required by CLAUDE.md. Nothing under `ca/` imports
+Used only as the **second, independent verifier** required by docs/METHOD.md. Nothing under `ca/` imports
 it. It is run as a separate process: `python -I ca_verify.py FILE t v`, or the C build from
 `scripts/build_c.py` (`build/ca_verify-catools*`).
 

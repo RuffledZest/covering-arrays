@@ -4,8 +4,8 @@ Date: 2026-10-24 · Status: **done, awaiting owner review**
 
 ## What was done
 
-- Private GitHub repo `RuffledZest/covering-arrays` (visibility confirmed `PRIVATE`), `CLAUDE.md` at the root.
-- Layout from CLAUDE.md §7: `ca/{verify,gf,constructions,search}`, `ca/records.py`, `arrays/`,
+- Private GitHub repo (the original working repository), with the project brief (now `docs/METHOD.md`) at the root.
+- Layout from docs/METHOD.md §7: `ca/{verify,gf,constructions,search}`, `ca/records.py`, `arrays/`,
   `data/snapshot/`, `docs/{phase-reports,proofs,reading-notes}`, `tests/`, plus `scripts/`.
   The `ca` modules are docstring-only placeholders; real code starts in Phase 1.
 - Packaging: `pyproject.toml` (Python ≥ 3.11, numpy; `pytest` in the `dev` extra). Install with
@@ -25,7 +25,7 @@ Date: 2026-10-24 · Status: **done, awaiting owner review**
 - Snapshot sha256 and byte count match `SOURCE.json`.
 - Snapshot shape: header `t,v,k,N,Source`, 13,641 rows, t ∈ {2..6}, 2 ≤ v ≤ 25, k ≥ t, N integral,
   and **N ≥ v^t for every row** (trivial lower bound, a cheap sanity check on the data).
-- Verifier independence (CLAUDE.md §5): an AST scan fails if anything under `ca/verify/` imports
+- Verifier independence (docs/METHOD.md §5): an AST scan fails if anything under `ca/verify/` imports
   from `ca.*` outside `ca.verify`. It passes trivially now and guards Phase 1.
 
 ## Numbers / evidence for "done when"
@@ -44,7 +44,7 @@ Date: 2026-10-24 · Status: **done, awaiting owner review**
   The working rule is to run pytest locally on Windows before every push.
 - Python 3.11 was not tested locally (only 3.13 is installed); it passed on the one CI run.
 - Snapshot quirks recorded in `SOURCE.json`: `N` is stored as a float string (`4.0`), and `k` goes
-  up to 20,000, not the 10,000 CLAUDE.md mentions. `records.py` must handle both.
+  up to 20,000, not the 10,000 docs/METHOD.md mentions. `records.py` must handle both.
 - The snapshot has 2,287 distinct `Source` strings, which is free text. Phase 1 will need a mapping
   from source string to method family (algebraic / CPHF / recursive / greedy / metaheuristic) to build
   the target list. Expect manual work there.

@@ -17,7 +17,7 @@ shrinks both sides:
 - the t-set orbits: if the starter is invariant under a larger group, the coverage condition needs checking on
   fewer t-set orbits (the encoding or the C kernel gets smaller by about the order of that group).
 
-Search stays a tool for small ingredients (CLAUDE.md §4). The forms below are all known ideas (cyclotomy,
+Search stays a tool for small ingredients (docs/METHOD.md §4). The forms below are all known ideas (cyclotomy,
 m-sequences, multiplier groups); what is new would only be their combination with the orbit-starter form
 (several orbits, fixed columns, symbol development, constant rows) at these v.
 

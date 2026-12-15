@@ -6,7 +6,7 @@
 2. Design note on algebraic starter forms for v = 4–6 (`docs/notes/algebraic-starters-v4-6.md`). Design only;
    nothing is run.
 3. `docs/RESULTS.md`, plus a draft (not sent) submission of CA(63; 3, 21, 3) for Smolen's collection.
-4. Review gate (CLAUDE.md §12), STATUS, commit, stop for the owner.
+4. Review gate (docs/METHOD.md §12), STATUS, commit, stop for the owner.
 
 ## Rerun R1
 

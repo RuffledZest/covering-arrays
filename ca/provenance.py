@@ -1,4 +1,4 @@
-"""Save a constructed array with its provenance sidecar (CLAUDE.md, working rules).
+"""Save a constructed array with its provenance sidecar (docs/METHOD.md, working rules).
 
 Each array goes to arrays/<name>.txt (one row per line, '*' for don't-cares) with arrays/<name>.json:
 t, k, v, N, construction and parameters, references, git commit (and whether the tree was dirty),
@@ -83,7 +83,7 @@ def compare_with_table(t: int, k: int, v: int, n: int) -> dict:
 
 def save(a: np.ndarray, t: int, v: int, *, name: str, construction: str, params: dict,
          references: list[str], seed: int | None = None, claim_status: str | None = None) -> dict:
-    """``claim_status`` records the CLAUDE.md §5 category when it is already known (e.g. "matched: ...
+    """``claim_status`` records the docs/METHOD.md §5 category when it is already known (e.g. "matched: ...
     after a novelty check"). It sits next to the automatic snapshot comparison, which only looks at
     the Nov 2024 snapshot."""
     a = np.asarray(a, dtype=np.int64)

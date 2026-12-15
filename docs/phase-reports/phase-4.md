@@ -120,9 +120,9 @@ python scripts/run_sat_targets.py B C D         # targets B-D (~100 min, hard st
 python -m pytest tests/test_cyclic_starter.py tests/test_sat_ca.py
 ```
 
-## Review gate (CLAUDE.md §12), 2026-10-25
+## Review gate (docs/METHOD.md §12), 2026-10-25
 
-A fresh reviewer sub-agent got CLAUDE.md, this report and the repo, but no working notes. It:
+A fresh reviewer sub-agent got docs/METHOD.md, this report and the repo, but no working notes. It:
 - ran the tests (327 passed);
 - rebuilt the kernel and re-ran A/B/C for n up to 20 (excluding the long novelty runs). All counts and first
   starters match `runs.csv`;

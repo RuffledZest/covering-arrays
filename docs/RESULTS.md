@@ -1,7 +1,7 @@
 # Results so far (Phases 0–5b)
 
 *Consolidated 2026-10-25; CA(63; 3, 21, 3) status updated 2026-11-01. One line per item: what it is, its status, and where the evidence is. Statuses use
-CLAUDE.md §5's words: **reproduced** (same N and k as a table row), **matched** (same N, table row has larger
+the §5 words of docs/METHOD.md: **reproduced** (same N and k as a table row), **matched** (same N, table row has larger
 k), **candidate improvement** (below every table we could check), **accepted record** (a candidate merged into
 Smolen's table), **negative result**, or **known already**. The one outbound submission is CA(63; 3, 21, 3)
 (owner-approved, Smolen's PR #3, merged 2026-10-31); nothing else has been published or submitted. All work was done with an AI assistant (Claude);
@@ -11,7 +11,7 @@ every array is checked by our verifier and by ca-tools' independent `ca_verify`.
 
 | item | status | evidence |
 | --- | --- | --- |
-| **CA(63; 3, 21, 3)**, one-starter cyclic array (variant B: Z₂₀ + ∞, developed mod 3, 3 constant rows) | **accepted record**: merged into Smolen's table 2026-10-31 (PR #3, merge 3718f83; bot commit 3f71ca8, VERIFIED, previous best 66). Novelty check complete as far as public sources allow, with caveats. | `arrays/cyclic_starter_B_n20.{txt,json}`; `docs/results/CA63_3_21_3.md`; proof `docs/proofs/cyclic-starter.md`; 4 verifiers + the owner's rebuild; Smolen's submission check passes locally  |
+| **CA(63; 3, 21, 3)**, one-starter cyclic array (variant B: Z₂₀ + ∞, developed mod 3, 3 constant rows) | **accepted record**: merged into Smolen's table 2026-10-31 (PR #3, merge 3718f83; bot commit 3f71ca8, VERIFIED, previous best 66). Novelty check complete as far as public sources allow, with caveats. | `arrays/cyclic_starter_B_n20.{txt,json}`; `docs/results/CA63_3_21_3.md`; proof `docs/proofs/cyclic-starter.md`; 4 verifiers + the owner's rebuild; Smolen's submission check passes locally |
 
 Caveats on the record (from the result note; acceptance does not remove them): Torres-Jimenez's t = 3 / v = 3 array files were never
 archived, so they could not be checked; the "Cyclic (Colbourn)" construction is unpublished, and our array is
@@ -38,6 +38,7 @@ the table value at the time.
 | 0 Setup | Private repo, snapshot pinned (sha256), CI, fresh-clone install green on Windows | done | `phase-reports/phase-0.md` |
 | 1 Foundation | Own verifier (Python reference, numpy, C), negative tests. **All 5 verifiers agree on 118 test arrays.** `records.py`. All 254 source labels for t = 3–4, v = 3–6 classified; ranked target list | done | `phase-1.md`, `docs/phase-1/` |
 | 2 Reproduce | **35 table rows reproduced** at the time (Bush, CK doubling, RMS, fused RMS, cyclotomy; CPHF expansion). CAN(3, 128, 6) ≤ 762 not supported (768 instead): **known already**, Smolen found it first. Fusion v = 7–9 → 6 never beats a v = 6 record: **negative result**. 2-row CPHF annealing: none found (negative). ca-tools `ca_verify.py` false positive on out-of-range symbols: found, the owner posted the issue | done | `phase-2.md` |
+| 3 | *A review of a third-party construction; not part of this public repository.* | done | n/a |
 | 4 Extend (ingredients for CK doubling) | Exhaustive one-starter cyclic search: reproduced CA(45; 3, 14, 3), CA(51; 3, 16, 3), CA(66; 3, 22, 3); **found CA(63; 3, 21, 3)**. Plain SAT for strength-2 ingredients: all 6 UNKNOWN (negative) | done | `phase-4.md` |
 | 5a Cyclic family (orbit-starter SAT) | Cyclic-invariant SAT gave 13 CA(15; 2, k, 3) matches, refuted 75 forms (65 in T3, among them all 13 finished N = 14 forms; 10 in T1); rebuilt CK records CA(75; 3, 28, 3) and CA(81; 3, 32, 3); two-starter forms rebuilt 45/51. v = 4–6 settled nothing. 75 UNSAT answers agree with a second solver (not DRAT-certified) | done | `phase-5a.md` |
 | 5b Rerun, design, consolidation | Rerun R1 (see below); design note for v = 4–6; this file; a submission draft | done | `phase-5b.md` |
